@@ -1,14 +1,16 @@
 # Sem-5 — BS Artificial Intelligence, 5th Semester
 
-Class work of **Abdul Wahid (FA24-BAI-024)**, BS Artificial Intelligence at COMSATS University Islamabad, Attock Campus: lab work, coding assignments and daily tasks for the 5th semester, kept organised subject by subject.
+Code work of **Abdul Wahid (FA24-BAI-024)**, BS Artificial Intelligence at COMSATS University Islamabad, Attock Campus: labs, coding assignments and daily tasks for the 5th semester, organised subject by subject.
+
+**Scope:** this repo holds code only — notebooks, scripts, web pages and their data/assets. Lectures, books and course documents live on the [Study Hub](https://fa24-bai.vercel.app), not here.
 
 ## Subjects
 
 | Folder | Subject | What's inside |
 |---|---|---|
-| `PAI/` | Programming for AI (AIC270) | Labs 01–12, lab assignments, lab mid, course book and CDF |
-| `OS/` | Operating Systems (CSC322/323) | Lab work, code and assignments |
-| `Web/` | Web Technologies (CSC336) | Code, lab assignments and project ideas |
+| `PAI/` | Programming for AI (AIC270) | Labs 01–12, lab assignment notebooks, lab mid solution |
+| `OS/` | Operating Systems (CSC322/323) | Lab code and programs |
+| `Web/` | Web Technologies (CSC336) | Pages, styles and lab assignment code |
 
 ## PAI Labs (AIC270)
 
@@ -26,5 +28,5 @@ Class work of **Abdul Wahid (FA24-BAI-024)**, BS Artificial Intelligence at COMS
 
 ## Notes
 
-- New class work is added in the same structure: subject folder first, then `Lab/` or the assignment folder.
+- New code work is added in the same structure: subject folder first, then `Lab/` or the assignment folder.
 - Virtual machine images, `.env` files and editor config are kept out of this repo (see `.gitignore`).
