@@ -1,0 +1,8 @@
+Punjab,Sindh,Balochistan,KPK,Islamabad
+Sindh,Punjab,Balochistan
+Balochistan,Punjab,Sindh,KPK
+KPK,Punjab,Balochistan,Islamabad,FATA
+Islamabad,Punjab,KPK
+FATA,KPK,Balochistan
+Gilgit-Baltistan,KPK
+Azad-Kashmir,KPK,Punjab

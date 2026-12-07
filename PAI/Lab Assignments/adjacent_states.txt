@@ -1,0 +1,7 @@
+Punjab: Khyber Pakhtunkhwa, Balochistan, Sindh, Islamabad Capital Territory
+Sindh: Balochistan, Punjab
+Balochistan: Iran, Afghanistan, Khyber Pakhtunkhwa, Punjab, Sindh
+Khyber Pakhtunkhwa: Afghanistan, Gilgit-Baltistan, Punjab, Islamabad Capital Territory
+Islamabad Capital Territory: Punjab, Khyber Pakhtunkhwa
+Gilgit-Baltistan: Khyber Pakhtunkhwa, Azad Jammu and Kashmir
+Azad Jammu and Kashmir: Punjab, Khyber Pakhtunkhwa, Gilgit-Baltistan

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dice Guess</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #ffffff; color: #000000; display: flex; justify-content: center; padding: 30px 12px; margin: 0; }
+  .game { border: 2px solid #000000; padding: 24px; border-radius: 4px; text-align: center; width: 100%; max-width: 360px; }
+  h1 { margin-top: 0; font-size: 26px; }
+  .stats { display: flex; justify-content: space-around; margin-bottom: 16px; border-top: 2px solid #000000; border-bottom: 2px solid #000000; padding: 10px 0; }
+  .stats div { font-size: 14px; }
+  .stats b { display: block; font-size: 22px; }
+  .picks { display: flex; justify-content: center; gap: 8px; margin-bottom: 8px; }
+  .picks button { width: 44px; height: 44px; font-size: 18px; border: 2px solid #000000; background: #ffffff; color: #000000; border-radius: 4px; cursor: pointer; }
+  .picks button.active { background: #000000; color: #ffffff; }
+  .picks button:disabled { cursor: not-allowed; }
+
+  .stage { height: 190px; position: relative; perspective: 700px; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .shadow { position: absolute; left: 50%; bottom: 12px; width: 90px; height: 16px; margin-left: -45px; background: #cccccc; border-radius: 50%; }
+  .toss { position: absolute; left: 50%; bottom: 36px; width: 100px; height: 100px; margin-left: -50px; }
+  .cube { width: 100px; height: 100px; position: relative; transform-style: preserve-3d; }
+  .face { position: absolute; width: 100px; height: 100px; background: #ffffff; border: 3px solid #000000; border-radius: 12px; box-sizing: border-box; padding: 10px; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); backface-visibility: hidden; }
+  .f1 { transform: translateZ(50px); }
+  .f6 { transform: rotateY(180deg) translateZ(50px); }
+  .f3 { transform: rotateY(90deg) translateZ(50px); }
+  .f4 { transform: rotateY(-90deg) translateZ(50px); }
+  .f2 { transform: rotateX(90deg) translateZ(50px); }
+  .f5 { transform: rotateX(-90deg) translateZ(50px); }
+  .dot { width: 16px; height: 16px; background: #000000; border-radius: 50%; place-self: center; }
+
+  .toss.go { animation: toss 1.4s linear; }
+  .shadow.go { animation: shade 1.4s linear; }
+  @keyframes toss {
+    0% { transform: translateY(0); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
+    35% { transform: translateY(-110px); animation-timing-function: cubic-bezier(.6,0,.9,.5); }
+    65% { transform: translateY(0); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
+    80% { transform: translateY(-28px); animation-timing-function: cubic-bezier(.6,0,.9,.5); }
+    92% { transform: translateY(0); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
+    96% { transform: translateY(-6px); animation-timing-function: ease-in; }
+    100% { transform: translateY(0); }
+  }
+  @keyframes shade {
+    0% { transform: scale(1); } 35% { transform: scale(.5); } 65% { transform: scale(1); }
+    80% { transform: scale(.85); } 92% { transform: scale(1); } 96% { transform: scale(.97); } 100% { transform: scale(1); }
+  }
+
+  .action { padding: 10px 22px; font-size: 16px; border: 2px solid #000000; border-radius: 4px; background: #000000; color: #ffffff; cursor: pointer; }
+  .action.secondary { background: #ffffff; color: #000000; }
+  .action:disabled { background: #ffffff; color: #888888; border-color: #888888; cursor: not-allowed; }
+  #msg { min-height: 24px; margin: 14px 0 0; font-weight: bold; }
+
+  /* hover effects */
+  .picks button, .action, .toss, .shadow { transition: background 0.15s, color 0.15s, transform 0.2s; }
+  @media (hover: hover) {
+    .picks button:not(:disabled):hover { background: #000000; color: #ffffff; transform: translateY(-3px); }
+    .action:not(:disabled):not(.secondary):hover { background: #ffffff; color: #000000; transform: translateY(-2px); }
+    .action.secondary:not(:disabled):hover { background: #000000; color: #ffffff; transform: translateY(-2px); }
+    .picks button:not(:disabled):active, .action:not(:disabled):active { transform: translateY(0); }
+    .toss:hover { transform: translateY(-8px); }
+    .stage:hover .shadow { transform: scale(0.85); }
+  }
+
+  /* hold and swipe */
+  .toss { cursor: grab; }
+  .toss.dragging { cursor: grabbing; transform: translateY(-8px); }
+  .stage.dragging .shadow { transform: scale(0.85); }
+</style>
+</head>
+<body>
+<div class="game">
+  <h1>Dice Guess</h1>
+  <div class="stats">
+    <div>Score<b id="score">0</b></div>
+    <div>Lives<b id="lives">3</b></div>
+    <div>Best<b id="best">0</b></div>
+  </div>
+
+  <p>Pick a number, then roll, or hold the dice and swipe to throw it.</p>
+  <div class="picks" id="picks"></div>
+
+  <div class="stage">
+    <div class="shadow" id="shadow"></div>
+    <div class="toss" id="toss"><div class="cube" id="cube"></div></div>
+  </div>
+
+  <button class="action" id="rollBtn" onclick="roll()">Roll</button>
+  <button class="action secondary" id="restartBtn" onclick="restart()">Restart</button>
+  <p id="msg"></p>
+</div>
+
+<script>
+  var PATTERNS = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
+  // cube rotation (x, y) that brings each face to the front
+  var FACE = { 1: [0, 0], 2: [-90, 0], 3: [0, -90], 4: [0, 90], 5: [90, 0], 6: [0, 180] };
+  var DURATION = 1400;
+
+  var cube = document.getElementById("cube");
+  var toss = document.getElementById("toss");
+  var shadow = document.getElementById("shadow");
+  var score, lives, best = 0, pick = null, over, rolling, curX = 0, curY = 0, settledX = 0, settledY = 0, runId = 0;
+
+  function buildCube() {
+    for (var n = 1; n <= 6; n++) {
+      var f = document.createElement("div");
+      f.className = "face f" + n;
+      for (var i = 1; i <= 9; i++) {
+        var c = document.createElement("div");
+        if (PATTERNS[n].indexOf(i) !== -1) c.className = "dot";
+        f.appendChild(c);
+      }
+      cube.appendChild(f);
+    }
+  }
+
+  function buildPicks() {
+    var box = document.getElementById("picks");
+    box.innerHTML = "";
+    for (var n = 1; n <= 6; n++) {
+      var b = document.createElement("button");
+      b.textContent = n;
+      b.onclick = (function (num, btn) {
+        return function () {
+          if (rolling) return;
+          pick = num;
+          for (var i = 0; i < box.children.length; i++) box.children[i].classList.remove("active");
+          btn.classList.add("active");
+        };
+      })(n, b);
+      box.appendChild(b);
+    }
+  }
+
+  function setControls(disabled) {
+    document.getElementById("rollBtn").disabled = disabled || over;
+    var p = document.getElementById("picks").children;
+    for (var i = 0; i < p.length; i++) p[i].disabled = disabled;
+  }
+
+  function roll(dirX, dirY) {
+    var msg = document.getElementById("msg");
+    if (over || rolling) return;
+    if (pick === null) { msg.textContent = "Pick a number first."; return; }
+
+    var result = Math.floor(Math.random() * 6) + 1;
+    var guess = pick;
+    var id = ++runId;
+    rolling = true;
+    setControls(true);
+    msg.textContent = "Rolling...";
+
+    // spin several full turns in the swipe direction, then land on the result face
+    var dx = dirX || 1, dy = dirY || 1;
+    var x = Math.round(curX / 360) * 360 + FACE[result][0] + dx * 360 * (2 + Math.floor(Math.random() * 2));
+    var y = Math.round(curY / 360) * 360 + FACE[result][1] + dy * 360 * (2 + Math.floor(Math.random() * 2));
+    curX = settledX = x;
+    curY = settledY = y;
+
+    cube.style.transition = "transform " + DURATION + "ms cubic-bezier(.15,.6,.25,1)";
+    cube.style.transform = "rotateX(" + x + "deg) rotateY(" + y + "deg)";
+
+    toss.classList.remove("go"); shadow.classList.remove("go");
+    void toss.offsetWidth;
+    toss.classList.add("go"); shadow.classList.add("go");
+
+    setTimeout(function () {
+      if (id !== runId) return;
+      rolling = false;
+      if (result === guess) {
+        score += 10;
+        msg.textContent = "Rolled " + result + ". Correct! +10";
+      } else {
+        lives--;
+        msg.textContent = "Rolled " + result + ". Wrong, you guessed " + guess + ".";
+      }
+      if (score > best) best = score;
+      if (lives === 0) { over = true; msg.textContent += " Game over!"; }
+      setControls(false);
+      update();
+    }, DURATION + 50);
+  }
+
+  function update() {
+    document.getElementById("score").textContent = score;
+    document.getElementById("lives").textContent = lives;
+    document.getElementById("best").textContent = best;
+  }
+
+  function restart() {
+    runId++;
+    score = 0; lives = 3; pick = null; over = false; rolling = false;
+    document.getElementById("msg").textContent = "";
+    buildPicks();
+    setControls(false);
+    update();
+  }
+
+  // hold and swipe
+  var stage = document.querySelector(".stage");
+  var drag = null;
+
+  function applyRotation() {
+    cube.style.transform = "rotateX(" + curX + "deg) rotateY(" + curY + "deg)";
+  }
+
+  function springBack() {
+    curX = settledX;
+    curY = settledY;
+    cube.style.transition = "transform 450ms cubic-bezier(.2,.8,.3,1)";
+    applyRotation();
+  }
+
+  toss.addEventListener("pointerdown", function (e) {
+    if (rolling || over) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, pts: [{ x: e.clientX, y: e.clientY, t: performance.now() }] };
+    toss.setPointerCapture(e.pointerId);
+    cube.style.transition = "none";
+    toss.classList.add("dragging");
+    stage.classList.add("dragging");
+  });
+
+  toss.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    curY += (e.clientX - drag.x) * 0.8;
+    curX -= (e.clientY - drag.y) * 0.8;
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    drag.pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+    if (drag.pts.length > 8) drag.pts.shift();
+    applyRotation();
+  });
+
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var pts = drag.pts, last = pts[pts.length - 1], first = pts[0];
+    for (var i = 0; i < pts.length; i++) {
+      if (last.t - pts[i].t <= 100) { first = pts[i]; break; }
+    }
+    var dt = Math.max(last.t - first.t, 1);
+    var vx = (last.x - first.x) / dt;
+    var vy = (last.y - first.y) / dt;
+    var speed = Math.sqrt(vx * vx + vy * vy);
+    var fresh = performance.now() - last.t < 120;
+    drag = null;
+    toss.classList.remove("dragging");
+    stage.classList.remove("dragging");
+
+    if (e.type === "pointerup" && fresh && speed > 0.6) {
+      if (pick === null) {
+        springBack();
+        document.getElementById("msg").textContent = "Pick a number first, then swipe.";
+      } else {
+        roll(vy > 0 ? -1 : 1, vx < 0 ? -1 : 1);
+      }
+    } else {
+      springBack();
+    }
+  }
+  toss.addEventListener("pointerup", endDrag);
+  toss.addEventListener("pointercancel", endDrag);
+
+  buildCube();
+  restart();
+</script>
+</body>
+</html>

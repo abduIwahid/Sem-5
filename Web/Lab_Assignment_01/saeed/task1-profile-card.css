@@ -1,0 +1,81 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(160deg, #eaf1ff, #ffffff);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #0b2a5b;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border: 2px solid #dbe7ff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(29, 78, 216, .15);
+  transition: box-shadow .3s ease, transform .3s ease;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(29, 78, 216, .25); }
+
+.card__banner { height: 110px; background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
+
+/* Circular photo overlapping the banner */
+.card__photo {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: -60px auto 0;
+  position: relative;
+  object-fit: cover;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(11, 42, 91, .25);
+  background: #dbe7ff;
+}
+
+.card__content { padding: 16px 28px 28px; text-align: center; }
+.card__name  { margin: 8px 0 2px; font-size: 1.5rem; }
+.card__title { margin: 0 0 14px; color: #1d4ed8; font-weight: 700; }
+.card__bio   { margin: 0 0 20px; line-height: 1.6; font-size: .95rem; color: #46618c; }
+
+/* Stats separated by borders */
+.stats {
+  display: flex;
+  margin: 0 0 20px;
+  padding: 14px 0;
+  list-style: none;
+  border-top: 1px solid #dbe7ff;
+  border-bottom: 1px solid #dbe7ff;
+}
+.stats__item { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.stats__item + .stats__item { border-left: 1px solid #dbe7ff; }
+.stats__item strong { font-size: 1.4rem; color: #1d4ed8; }
+.stats__item span   { font-size: .78rem; color: #46618c; }
+
+.contact { margin: 0 0 24px; padding: 0; list-style: none; text-align: left; font-size: .92rem; line-height: 2; }
+.contact__link { color: #1d4ed8; text-decoration: none; border-bottom: 1px dotted transparent; }
+.contact__link:hover { border-bottom-color: #1d4ed8; }
+
+/* Pill button */
+.card__btn {
+  display: inline-block;
+  width: 100%;
+  padding: 13px 20px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  background: #1d4ed8;
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(29, 78, 216, .35);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.card__btn:hover  { background: #1e40af; box-shadow: 0 8px 18px rgba(29, 78, 216, .45); }
+.card__btn:active { transform: scale(.96); box-shadow: 0 2px 6px rgba(29, 78, 216, .3); }
+.card__btn:focus-visible, .contact__link:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }

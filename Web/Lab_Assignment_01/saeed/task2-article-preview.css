@@ -1,0 +1,74 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #eaf1ff;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #1f2f4d;
+}
+
+.post {
+  max-width: 560px;
+  padding: 32px 32px 32px 36px;
+  background: #fff;
+  border-left: 6px solid #1d4ed8;          /* accent border */
+  border-radius: 6px 16px 16px 6px;
+  box-shadow: 0 8px 24px rgba(11, 42, 91, .1);
+}
+
+/* Typography hierarchy */
+.post__tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  background: #eaf1ff;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.post__tag:hover { background: #1d4ed8; color: #fff; }
+
+.post__title {
+  margin: 0 0 10px;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+.post__title-link {
+  color: #0b2a5b;
+  text-decoration: none;
+  background: linear-gradient(#1d4ed8, #1d4ed8) 0 100% / 0 3px no-repeat;   /* animated underline */
+  transition: background-size .3s ease;
+}
+.post__title-link:hover { background-size: 100% 3px; }
+
+.post__meta { margin: 0 0 16px; font-size: .875rem; font-weight: 400; color: #6b7c99; line-height: 1.5; }
+.post__author { color: #1f2f4d; font-weight: 600; text-decoration: none; }
+.post__author:hover { color: #1d4ed8; text-decoration: underline; }
+
+.post__text { margin: 0 0 24px; font-size: 1.05rem; font-weight: 400; line-height: 1.75; color: #3d4f70; }
+.post__text code { padding: 2px 6px; font-size: .92em; background: #eaf1ff; color: #1e40af; border-radius: 4px; }
+
+/* Outline button -> fills on hover */
+.post__btn {
+  display: inline-block;
+  padding: 10px 22px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #1d4ed8;
+  border: 2px solid #1d4ed8;
+  border-radius: 8px;
+  transition: background .2s, color .2s, transform .1s;
+}
+.post__btn:link, .post__btn:visited { color: #1d4ed8; }
+.post__btn:hover   { background: #1d4ed8; color: #fff; }
+.post__btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+.post__btn:active  { background: #1e40af; color: #fff; transform: translateY(2px); }

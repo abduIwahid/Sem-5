@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Cards – Abdul Wahid</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="#">Lab<span>Cards</span></a>
+    <nav class="nav">
+      <a class="nav__link" href="#profile">Profile</a>
+      <a class="nav__link" href="#article">Article</a>
+      <a class="nav__link" href="#product">Product</a>
+    </nav>
+  </header>
+
+  <main class="grid">
+
+    <!-- Task 1: Profile card -->
+    <article class="card profile" id="profile">
+
+      <div class="profile__media">
+        <img class="profile__photo" src="https://github.com/abduIwahid.png"
+             onerror="this.onerror=null;this.src='avatar.svg'" alt="Portrait of Abdul Wahid">
+      </div>
+      <div class="card__body">
+      <center>
+        <h1 class="profile__name">Abdul Wahid</h1>
+        <p class="profile__role">AI/ML Student &amp; Developer</p>
+        <p class="card__text">
+          BS Artificial Intelligence student focused on machine learning,
+          software engineering and database systems. Building projects and
+          looking for AI/ML internships.
+        </p>
+
+        <ul class="stats">
+          <li class="stat"><span class="stat__value">12</span><span class="stat__label">Projects</span></li>
+          <li class="stat"><span class="stat__value">3</span><span class="stat__label">Hackathons</span></li>
+          <li class="stat"><span class="stat__value">5</span><span class="stat__label">Certificates</span></li>
+        </ul>
+
+        <ul class="contact">
+          <li>Email: <a class="link" href="mailto:contact@abdulwahid.me">contact@abdulwahid.me</a></li>
+          <li>GitHub: <a class="link" href="https://github.com/abduIwahid">github.com/abduIwahid</a></li>
+          <li>Phone: <a class="link" href="tel:+923078141252">+92 307-8141252</a></li>
+        </ul>
+
+        <a class="btn btn--primary btn--block" href="mailto:contact@abdulwahid.me">Contact me</a>
+      </center>
+      </div>
+    </article>
+
+    <!-- Task 2: Article preview -->
+    <article class="card article" id="article">
+      <div class="card__body">
+        <a class="article__category" href="#">Machine Learning</a>
+        <h2 class="article__title"><a class="article__title-link" href="#">Why Your Churn Model Fails on New Customers</a></h2>
+        <p class="article__meta">
+          By <a class="article__author" href="#">Abdul Wahid</a>
+          <span class="article__sep">|</span>
+          <time datetime="2026-09-20">20 September 2026</time>
+        </p>
+        <p class="article__desc">
+          Most churn models score well in testing and then drift in production.
+          Here are three data-leakage mistakes that cause it, and how to catch
+          each one before you deploy.
+        </p>
+        <p class="article__desc">
+          The first is using features that are only known after a customer has
+          already left, such as a cancellation reason or a final invoice. The
+          second is splitting data randomly instead of by time, so the model
+          quietly sees the future during training. The third is fitting
+          scalers and encoders on the full dataset before the train/test split.
+        </p>
+        <p class="article__desc">
+          For each mistake you will get a quick check, a short code pattern to
+          avoid it, and a simple way to compare offline scores with real
+          production performance.
+        </p>
+        <center>
+          <a class="btn btn--primary article__more" href="#">Read more</a>
+        </center>
+      </div>
+    </article>
+
+    <!-- Task 3: Product card -->
+    <article class="card product" id="product">
+      <div class="product__media">
+        <span class="product__badge">Sale -30%</span>
+        <img class="product__image" src="headphone.jpeg" alt="Black over-ear wireless headphones held in a hand">
+      </div>
+      <div class="card__body">
+        <p class="product__category">Audio</p>
+        <h2 class="product__name">Wireless Headphones</h2>
+        <p class="card__text">Over-ear, noise cancelling, 30-hour battery life and fast USB-C charging.</p>
+        <p class="product__price">
+          <span class="price--current">RS. 4,999</span>
+          <s class="price--original">RS. 9,999</s>
+        </p>
+        <p class="product__stock">In stock: 12 left</p>
+        <div class="product__actions">
+          <button class="btn btn--primary" type="button">Add to Cart</button>
+          <button class="btn btn--ghost" type="button">Wishlist</button>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Abdul Wahid. Built with Flexbox, Grid and media queries.</p>
+  </footer>
+
+</body>
+</html>

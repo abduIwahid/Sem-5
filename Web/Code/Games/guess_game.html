@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the Number</title>
+</head>
+<body>
+<h1>Guess the Number</h1>
+<p>Guess a number between 1 and 100. You have 10 attempts.</p>
+
+<input type="number" id="guess" min="1" max="100">
+<button id="btn" onclick="check()">Guess</button>
+<button onclick="reset()">Restart</button>
+
+<p id="msg"></p>
+<p>Attempts: <span id="count">0</span> / 10</p>
+
+<script>
+var secret, attempts, over;
+
+function reset() {
+  secret = Math.floor(Math.random() * 100) + 1;
+  attempts = 0;
+  over = false;
+  document.getElementById("count").textContent = 0;
+  document.getElementById("msg").textContent = "";
+  document.getElementById("guess").value = "";
+}
+
+function check() {
+  if (over) return;
+  var g = parseInt(document.getElementById("guess").value, 10);
+  var msg = document.getElementById("msg");
+  if (isNaN(g) || g < 1 || g > 100) {
+    msg.textContent = "Enter a number from 1 to 100.";
+    return;
+  }
+  attempts++;
+  document.getElementById("count").textContent = attempts;
+  if (g === secret) {
+    msg.textContent = "Correct! You won in " + attempts + " attempts.";
+    over = true;
+  } else if (attempts >= 10) {
+    msg.textContent = "You lost! The number was " + secret + ".";
+    over = true;
+  } else if (g < secret) {
+    msg.textContent = "Too small. Try a larger number.";
+  } else {
+    msg.textContent = "Too large. Try a smaller number.";
+  }
+}
+
+reset();
+</script>
+</body>
+</html>

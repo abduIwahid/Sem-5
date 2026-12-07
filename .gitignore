@@ -1,0 +1,8 @@
+OS/Virtual Box/
+*.vdi
+*.vmdk
+*.iso
+node_modules/
+.env
+__pycache__/
+.venv/
