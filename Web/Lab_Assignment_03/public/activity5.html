@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity 5 - Local Server AJAX</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>Students from Local Server</h2>
+    <button id="loadStudents">Load Students</button>
+    <div id="result"></div>
+
+    <script>
+        $(document).ready(function () {
+            $("#loadStudents").click(function () {
+                $.ajax({
+                    url: "/students",
+                    method: "GET",
+                    success: function (data) {
+                        let output = "";
+                        data.forEach(function (s) {
+                            output += "<p>Name: " + s.name + " | Age: " + s.age + " | Marks: " + s.marks + "</p>";
+                        });
+                        $("#result").html(output);
+                    },
+                    error: function () {
+                        $("#result").text("Unable to retrieve student data.");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab Task 3 - Weather Lookup</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>Weather Lookup</h2>
+    <input type="text" id="city" placeholder="Enter city name" value="Islamabad">
+    <button id="getWeather">Get Weather</button>
+    <div id="weather"></div>
+
+    <script>
+        $(document).ready(function () {
+            const descriptions = {
+                0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
+                45: "Fog", 48: "Fog", 51: "Light drizzle", 53: "Drizzle", 55: "Drizzle",
+                61: "Slight rain", 63: "Moderate rain", 65: "Heavy rain",
+                71: "Slight snow", 73: "Moderate snow", 75: "Heavy snow",
+                80: "Rain showers", 81: "Rain showers", 82: "Violent rain showers",
+                95: "Thunderstorm"
+            };
+
+            $("#getWeather").click(function () {
+                const city = $("#city").val();
+                $.ajax({
+                    url: "https://geocoding-api.open-meteo.com/v1/search?name=" + city + "&count=1",
+                    method: "GET",
+                    success: function (geo) {
+                        const place = geo.results[0];
+                        $.ajax({
+                            url: "https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude +
+                                 "&longitude=" + place.longitude + "&current=temperature_2m,weather_code",
+                            method: "GET",
+                            success: function (data) {
+                                $("#weather").html(
+                                    "<h3>" + place.name + ", " + place.country + "</h3>" +
+                                    "<p>Temperature: " + data.current.temperature_2m + " &deg;C</p>" +
+                                    "<p>Condition: " + descriptions[data.current.weather_code] + "</p>"
+                                );
+                            }
+                        });
+                    },
+                    error: function () {
+                        $("#weather").text("City not found.");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

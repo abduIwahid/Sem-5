@@ -8,9 +8,9 @@ Code work of **Abdul Wahid (FA24-BAI-024)**, BS Artificial Intelligence at COMSA
 
 | Folder | Subject | What's inside |
 |---|---|---|
-| `PAI/` | Programming for AI (AIC270) | Labs 01–12, lab assignment notebooks, lab mid solution |
+| `PAI/` | Programming for AI (AIC270) | Labs 01–12, lab assignment notebooks, lab mid solution, Assignment 3 (TB chest X-ray CNN) |
 | `OS/` | Operating Systems (CSC322/323) | Lab code and programs |
-| `Web/` | Web Technologies (CSC336) | Pages, styles and lab assignment code |
+| `Web/` | Web Technologies (CSC336) | Pages, styles, Lab Assignment 01 and Lab Assignment 03 (Labs 08–09) code |
 
 ## PAI Labs (AIC270)
 

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity 4 - AJAX Fetch</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>Users List</h2>
+    <button id="fetchUsers">Fetch Users</button>
+    <br><br>
+    <table border="1" id="userTable">
+        <tr><th>Name</th><th>Email</th></tr>
+    </table>
+
+    <script>
+        $(document).ready(function () {
+            $("#fetchUsers").click(function () {
+                $.ajax({
+                    url: "https://jsonplaceholder.typicode.com/users",
+                    method: "GET",
+                    success: function (data) {
+                        data.forEach(function (user) {
+                            $("#userTable").append(
+                                "<tr><td>" + user.name + "</td><td>" + user.email + "</td></tr>"
+                            );
+                        });
+                    },
+                    error: function () {
+                        alert("Error fetching users.");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

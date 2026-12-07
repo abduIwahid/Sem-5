@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity 1 - jQuery Events</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2 id="title">jQuery Event Handling</h2>
+    <p id="para">jQuery makes JavaScript programming easier.</p>
+    <button id="hide">Hide</button>
+    <button id="show">Show</button>
+    <button id="change">Change Text</button>
+
+    <script>
+        $(document).ready(function () {
+            $("#hide").click(function () {
+                $("#para").hide();
+            });
+            $("#show").click(function () {
+                $("#para").show();
+            });
+            $("#change").click(function () {
+                $("#para").text("Text has been changed using jQuery!");
+            });
+        });
+    </script>
+</body>
+</html>
