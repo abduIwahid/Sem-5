@@ -20,6 +20,7 @@ Code work of **Abdul Wahid (FA24-BAI-024)**, BS Artificial Intelligence at COMSA
 | Lab 02 | NumPy |
 | Lab 03–04 | Logical programming (logpy) |
 | Lab 05 | Simulated annealing |
+| Lab 06 | Genetic algorithm — OneMax + TSP |
 | Lab 07 | Robot controller with a genetic algorithm |
 | Lab 08 | Introduction to Keras |
 | Lab 10 | Sentiment classification |
