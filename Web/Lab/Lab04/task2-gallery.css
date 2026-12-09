@@ -1,0 +1,105 @@
+/* Lab 04 Task 2 — Product card gallery
+   Responsive grid with auto-fit/minmax(); accessible hover + focus states. */
+
+:root {
+  --color-primary: #005cc5;
+  --color-primary-dark: #004a9e;
+  --color-text: #1c2733;
+  --color-muted: #55677a;
+  --color-page: #f2f6fb;
+  --radius-md: 0.75rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--color-text);
+  background: var(--color-page);
+  line-height: 1.5;
+}
+
+.page-header { text-align: center; padding: 2rem 1rem 0.5rem; }
+.page-header h1 { margin: 0 0 0.25rem; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.page-header p { color: var(--color-muted); margin: 0; }
+
+/* auto-fit + minmax: the grid itself decides how many columns fit */
+.gallery {
+  width: min(94%, 1150px);
+  margin: 1.5rem auto 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.product-card {
+  position: relative; /* positioning context for the badge */
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #d9e2f3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* Hover lift, mirrored for keyboard users via :focus-within */
+.product-card:hover,
+.product-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(23, 54, 93, 0.16);
+}
+
+.product-card img { width: 100%; height: auto; display: block; }
+
+/* Badge: absolutely positioned over the image corner */
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.badge-sale { background: #c62828; }
+.badge-new { background: #2e7d32; }
+
+.card-body { padding: 1rem 1.25rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+.card-body h2 { font-size: 1.1rem; margin: 0 0 0.4rem; }
+.description { color: var(--color-muted); margin: 0 0 1rem; flex: 1; }
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.price { font-weight: 700; font-size: 1.05rem; }
+
+.buy-button {
+  padding: 0.55rem 0.95rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+.buy-button:hover { background: var(--color-primary-dark); transform: translateY(-2px); }
+
+/* Visible keyboard focus for every interactive element */
+.buy-button:focus-visible,
+.product-card a:focus-visible {
+  outline: 3px solid #8ec5ff;
+  outline-offset: 3px;
+}
+
+.page-footer { text-align: center; color: var(--color-muted); padding: 0 1rem 2rem; }

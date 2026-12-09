@@ -1,0 +1,123 @@
+/* Lab 04 Task 3 — Dashboard layout with grid-template-areas.
+   Desktop: sidebar + main with header/footer spanning; mobile: single column. */
+
+:root {
+  --color-navy: #17365d;
+  --color-primary: #005cc5;
+  --color-page: #eef3f9;
+  --color-surface: #ffffff;
+  --color-border: #d9e2f3;
+  --color-muted: #55677a;
+  --radius-md: 0.75rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--color-page);
+  color: #1c2733;
+  line-height: 1.5;
+}
+
+/* Named grid areas define the whole page structure */
+.dashboard {
+  min-height: 100vh;
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+}
+
+.dashboard-header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--color-navy);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+}
+.brand { font-weight: 700; }
+.header-user { color: #dbe7f5; font-size: 0.9rem; }
+
+.dashboard-sidebar {
+  grid-area: sidebar;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+.dashboard-sidebar nav { display: flex; flex-direction: column; gap: 0.35rem; }
+.dashboard-sidebar a {
+  color: #1c2733;
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+}
+.dashboard-sidebar a:hover { background: #e8f1fc; }
+.dashboard-sidebar a.active { background: var(--color-primary); color: #fff; }
+.dashboard-sidebar a:focus-visible {
+  outline: 3px solid #8ec5ff;
+  outline-offset: 2px;
+}
+
+.dashboard-main { grid-area: main; min-width: 0; }
+.dashboard-main h1 { margin-top: 0.25rem; font-size: clamp(1.4rem, 3vw, 2rem); }
+
+/* Nested grid for the stats cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
+  color: var(--color-muted);
+}
+.stat-card strong { display: block; font-size: 1.7rem; color: var(--color-navy); margin-top: 0.25rem; }
+
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+.panel h2 { margin-top: 0; }
+.panel ul { margin-bottom: 0; }
+
+.dashboard-footer {
+  grid-area: footer;
+  text-align: center;
+  color: var(--color-muted);
+  padding: 0.5rem;
+}
+.dashboard-footer p { margin: 0; }
+
+/* Small screens: areas restack into a single column */
+@media (max-width: 700px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "footer";
+  }
+  .dashboard-sidebar nav { flex-direction: row; flex-wrap: wrap; }
+}

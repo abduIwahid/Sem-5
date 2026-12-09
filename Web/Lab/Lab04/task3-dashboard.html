@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard — Lab 04 Task 3</title>
+<link rel="stylesheet" href="task3-dashboard.css">
+</head>
+<body>
+  <!-- Page shell: CSS Grid with named areas (extends Activity 4.2) -->
+  <div class="dashboard">
+    <header class="dashboard-header">
+      <span class="brand">FA24-BAI Student Portal</span>
+      <span class="header-user">Abdul Wahid &middot; FA24-BAI-024</span>
+    </header>
+
+    <aside class="dashboard-sidebar">
+      <nav aria-label="Dashboard navigation">
+        <a href="#" class="active">Overview</a>
+        <a href="#">My Courses</a>
+        <a href="#">Assignments</a>
+        <a href="#">Results</a>
+        <a href="#">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main">
+      <h1>Semester Overview</h1>
+      <section class="stats" aria-label="Key statistics">
+        <article class="stat-card">Enrolled Courses<br><strong>6</strong></article>
+        <article class="stat-card">Assignments Due<br><strong>3</strong></article>
+        <article class="stat-card">Attendance<br><strong>92%</strong></article>
+        <article class="stat-card">Current CGPA<br><strong>3.46</strong></article>
+      </section>
+
+      <section class="panel">
+        <h2>Recent Activity</h2>
+        <ul>
+          <li>Web Technologies Lab 03 submitted.</li>
+          <li>Design and Analysis of Algorithms quiz announced for this week.</li>
+          <li>Operating Systems lab manual for Lab 07 uploaded to the portal.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="dashboard-footer">
+      <p>&copy; 2026 Student Portal. Built for CSC336 Web Technologies, Lab 04 Task 3.</p>
+    </footer>
+  </div>
+</body>
+</html>

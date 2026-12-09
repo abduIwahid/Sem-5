@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdul Wahid — Portfolio (Lab 01 Refactored)</title>
+<link rel="stylesheet" href="task5-portfolio-refactor.css">
+</head>
+<body>
+  <!-- Refactor target: the Lab 01 one-page portfolio.
+       Layout rebuilt with Flexbox/Grid, CSS custom properties, transitions
+       and media queries (see README.md). -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">Abdul Wahid</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Abdul Wahid</h1>
+      <p class="tagline">BS Artificial Intelligence student and ML developer at COMSATS
+        University Islamabad, Attock Campus (FA24-BAI-024).</p>
+      <a class="button" href="#projects">View My Projects</a>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About Me</h2>
+      <p>I build machine-learning applications and the web interfaces around them, with a
+        focus on explainable AI, model deployment and clean, responsive front ends.</p>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <ul class="skills-list">
+        <li>Python</li>
+        <li>scikit-learn</li>
+        <li>FastAPI</li>
+        <li>JavaScript</li>
+        <li>React / Next.js</li>
+        <li>PostgreSQL</li>
+        <li>Docker</li>
+        <li>Git and GitHub</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>WhyRisk</h3>
+          <p>Healthcare risk prediction platform using XGBoost and SHAP explanations,
+            served through a FastAPI backend.</p>
+        </article>
+        <article class="project-card">
+          <h3>Study Hub</h3>
+          <p>A course-resource hub for the FA24-BAI cohort with syllabi, lab manuals,
+            lectures and AI-generated summaries.</p>
+        </article>
+        <article class="project-card">
+          <h3>Customer Churn Prediction</h3>
+          <p>Churn classification model reaching 84% accuracy with an interactive
+            prediction dashboard.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:contact@abdulwahid.me">contact@abdulwahid.me</a></p>
+      <p>GitHub: <a href="https://github.com/abduIwahid">github.com/abduIwahid</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Abdul Wahid. Lab 01 portfolio refactored for CSC336 Lab 04 Task 5.</p>
+  </footer>
+</body>
+</html>

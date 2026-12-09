@@ -1,0 +1,140 @@
+/* Lab 04 Task 1 — Responsive university landing page
+   Flexbox for navigation, CSS Grid for features, mobile-first fluid units. */
+
+:root {
+  --color-primary: #005cc5;
+  --color-navy: #17365d;
+  --color-text: #1c2733;
+  --color-muted: #55677a;
+  --color-surface: #ffffff;
+  --color-page: #f2f6fb;
+  --radius-md: 0.75rem;
+  --space-md: 1rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--color-text);
+  background: var(--color-page);
+  line-height: 1.55;
+}
+
+/* --- Navigation (Flexbox, Activity 4.1 pattern) --- */
+.site-header { position: sticky; top: 0; z-index: 10; }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.5rem;
+  background: var(--color-navy);
+}
+
+.site-brand {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.site-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+.site-links a { color: #dbe7f5; text-decoration: none; }
+.site-links a:hover { color: #fff; text-decoration: underline; }
+
+.nav-button {
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.5rem;
+  background: var(--color-primary);
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+.nav-button:hover { background: #004a9e; transform: translateY(-2px); }
+
+a:focus-visible {
+  outline: 3px solid #8ec5ff;
+  outline-offset: 3px;
+}
+
+/* --- Hero --- */
+.hero {
+  width: min(92%, 1100px);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 8vw, 5rem) max(1rem, 3vw);
+  text-align: center;
+}
+
+.hero h1 { font-size: clamp(1.8rem, 4vw, 3.2rem); margin: 0 0 1rem; }
+.hero-text {
+  max-width: 42rem;
+  margin: 0 auto 1.75rem;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.button {
+  padding: 0.7rem 1.3rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+.button:hover { transform: translateY(-2px); }
+.button-primary { background: var(--color-primary); color: #fff; }
+.button-primary:hover { background: #004a9e; }
+.button-ghost {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+/* --- Features (CSS Grid) --- */
+.features { width: min(92%, 1100px); margin: 0 auto 3rem; }
+.section-title { text-align: center; margin-bottom: 1.5rem; }
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.feature-card {
+  background: var(--color-surface);
+  border: 1px solid #d9e2f3;
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+.feature-card h3 { margin-top: 0; color: var(--color-navy); }
+.feature-card p { color: var(--color-muted); margin-bottom: 0; }
+
+@media (min-width: 700px) {
+  .feature-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Small screens: centre the wrapped navigation (Activity 4.1) */
+@media (max-width: 700px) {
+  .site-nav { justify-content: center; }
+  .site-brand { flex-basis: 100%; text-align: center; }
+  .site-links { justify-content: center; }
+}
+
+/* --- Footer --- */
+.site-footer {
+  background: var(--color-navy);
+  color: #dbe7f5;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+.site-footer p { margin: 0.25rem 0; }
