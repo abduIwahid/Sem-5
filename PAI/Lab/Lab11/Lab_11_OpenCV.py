@@ -194,7 +194,9 @@ from matplotlib import pyplot as plt
 
 # using imread('path') and 1 denotes read as color image
 img = cv2.imread('baloon.jpg', 1)
-img_1 = cv2.boxFilter(img, 0, (7, 7), img, (-1, -1), False, cv2.BORDER_DEFAULT)
+# FIX: the manual's call passes img as its own output with normalize=False,
+# which overwrites the input and saturates a real photo to white
+img_1 = cv2.boxFilter(img, -1, (7, 7), normalize=True)
 
 plt.figure(figsize=(10, 4))
 plt.subplot(121), plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)), plt.title('Original')
