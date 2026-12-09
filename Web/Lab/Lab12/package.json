@@ -1,0 +1,1 @@
+{"dependencies":{"bcryptjs":"^2.4.3","express":"^4.19.2","jsonwebtoken":"^9.0.2"},"description":"Lab 12: REST API Development and CRUD Operations (CSC336 Web Technologies)","main":"index.js","name":"lab12-rest-api","scripts":{"dev":"node index.js","start":"node index.js"},"version":"1.0.0"}
