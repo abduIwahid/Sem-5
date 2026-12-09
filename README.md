@@ -4,6 +4,22 @@ Code work of **Abdul Wahid (FA24-BAI-024)**, BS Artificial Intelligence at COMSA
 
 **Scope:** this repo holds code only — notebooks, scripts, web pages and their data/assets. Lectures, books and course documents live on the [Study Hub](https://fa24-bai.vercel.app), not here.
 
+## One-time setup (Node.js projects)
+
+The Web labs are separate Node.js projects, and `node_modules` is not stored in this repo — so after cloning, install the dependencies **once**:
+
+1. Install [Node.js (LTS)](https://nodejs.org) if it is not already installed.
+2. In the repo root, run the setup script once:
+   - **Windows:** double-click `install-all.bat` (or run it from `cmd`)
+   - **Mac/Linux:** `bash install-all.sh`
+3. Done. From then on, open any project folder and just run:
+
+   ```
+   node server.js
+   ```
+
+   No per-folder `npm install` is needed again (unless a project's `package.json` changes — then re-run the setup script).
+
 ## Subjects
 
 | Folder | Subject | What's inside |
