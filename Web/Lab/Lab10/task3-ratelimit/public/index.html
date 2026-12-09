@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab 10 Task 3 - Rate Limiting</title>
+</head>
+<body>
+  <h1>Rate-Limited Search</h1>
+  <form method="GET" action="/search">
+    <input name="q" placeholder="Search term">
+    <button type="submit">Search</button>
+  </form>
+  <p>The /search route allows 5 requests per 10 seconds per IP address.
+     Exceeding the limit returns 429 Too Many Requests.</p>
+</body>
+</html>

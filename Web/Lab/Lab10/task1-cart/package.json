@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2","express-session":"^1.18.0"},"description":"Lab 10 Task 1 - Session-based shopping cart skeleton","main":"server.js","name":"lab10-task1-cart","scripts":{"start":"node server.js"},"version":"1.0.0"}

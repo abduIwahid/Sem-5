@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2","express-session":"^1.18.0"},"description":"Lab 10 Task 2 - Role-based middleware (requireAdmin)","main":"server.js","name":"lab10-task2-roles","scripts":{"start":"node server.js"},"version":"1.0.0"}

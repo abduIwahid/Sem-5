@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2"},"description":"Lab 10 Task 3 - Simple custom rate-limiting middleware","main":"server.js","name":"lab10-task3-ratelimit","scripts":{"start":"node server.js"},"version":"1.0.0"}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab 10 Task 1 - Session Cart</title>
+</head>
+<body>
+  <h1>Session-Based Shopping Cart</h1>
+  <p>Items are stored in <strong>req.session.cart</strong> on the server, so the cart
+     follows your session cookie across requests.</p>
+  <form method="POST" action="/cart/add">
+    <input name="item" placeholder="Item name" required>
+    <button type="submit">Add Item</button>
+  </form>
+  <p><a href="/cart">View Cart</a></p>
+</body>
+</html>
