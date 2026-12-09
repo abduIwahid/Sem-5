@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task 3 – Product Card</title>
+  <link rel="stylesheet" href="task3-product-card.css">
+</head>
+<body>
+  <article class="product">
+    <div class="product__media">
+      <span class="product__badge">Sale -30%</span>
+      <img class="product__image" src="headphone.jpeg" alt="Black wireless headphones with teal ear cups">
+    </div>
+
+    <div class="product__body">
+      <p class="product__category">Audio</p>
+      <h2 class="product__name">Wireless Headphones</h2>
+      <p class="product__desc">Over-ear, noise cancelling, 30-hour battery life and fast USB-C charging.</p>
+
+      <p class="product__price">
+        <span class="price price--current">$83.99</span>
+        <s class="price price--original">$119.99</s>
+      </p>
+      <p class="product__stock">In stock: 12 left</p>
+
+      <div class="product__actions">
+        <button class="btn btn--primary" type="button">Add to Cart</button>
+        <button class="btn btn--ghost" type="button" aria-label="Add to wishlist">Wishlist</button>
+      </div>
+    </div>
+  </article>
+</body>
+</html>
