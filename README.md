@@ -27,6 +27,12 @@ Code work of **Abdul Wahid (FA24-BAI-024)**, BS Artificial Intelligence at COMSA
 | Lab 11 | OpenCV — image operations, edge detection, contours |
 | Lab 12 | OpenCV — image smoothing and template matching |
 
+## OS Labs (CSC322)
+
+| Lab | Topic |
+|---|---|
+| Lab 07 | Inter-Process Communication — shared memory and message passing (System V IPC) |
+
 ## Notes
 
 - New code work is added in the same structure: subject folder first, then `Lab/` or the assignment folder.
