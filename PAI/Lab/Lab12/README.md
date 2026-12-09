@@ -10,34 +10,35 @@ notebook are real results produced by running it (OpenCV 5.1.0).
 |---|---|
 | `Lab_12_OpenCV.ipynb` | The solved lab — Activities 1–2 + Graded Lab Task 1, with outputs |
 | `Lab_12_OpenCV.py` | The same code as a plain Python script |
-| `dog.jpg` | Noisy dog scene used by all four smoothing examples (generated equivalent of the manual's `dog.jpg`) |
-| `gl.png` | Grayscale gradient image used by the simple thresholding example (generated equivalent of the manual's `gl.png`) |
-| `lamp.jpg` | Unevenly lit page used by the adaptive thresholding example (generated equivalent of the manual's `lamp.jpg`) |
-| `headphone1.jpeg` | Scene with one headphone, used by the template matching example (generated equivalent) |
-| `logo1.jpeg` | The logo template — an exact crop of the emblem in the headphone scenes (generated equivalent) |
-| `headphone2.jpeg` | Scene with three headphones, used by the multiple-objects example (generated equivalent) |
-| `face_person1.jpg`, `face_person2.jpg` | Face templates — the recognition system's database |
-| `group_photo.jpg` | Group photo the face recognition system searches (Persons 1 and 2 plus one unknown face) |
+| `dog.jpg` | Real photograph of a dog in a field, used by all four smoothing examples |
+| `gl.png` | Real mountain landscape photograph used by the simple thresholding example (the manual's filename is kept) |
+| `lamp.jpg` | Real photograph of a book page under striped sunlight and shadow, used by the adaptive thresholding example |
+| `headphone1.jpeg` | Real product photograph of headphones on a white background, used by the template matching example |
+| `logo1.jpeg` | The template — an exact crop of the earcup grille in `headphone1.jpeg` |
+| `headphone2.jpeg` | Scene with three headphones (the same real photograph placed three times), used by the multiple-objects example |
+| `face_person1.jpg`, `face_person2.jpg` | Face templates — exact crops of two faces from `group_photo.jpg`, the recognition system's database |
+| `group_photo.jpg` | Real group photograph of four people that the face recognition system searches (Persons 1 and 2 plus two unknown faces) |
 | `requirements.txt` | Python packages needed |
 
 ## What is solved
 
 - **Activity 1 — OpenCV Image Smoothing** (manual pp. 176–184)
-  - Averaging with `cv2.blur()` (3×3) on the noisy dog image
-  - Median blur with `cv2.medianBlur()` (5) — visibly removes the salt-and-pepper noise
+  - Averaging with `cv2.blur()` (3×3) on the dog photograph
+  - Median blur with `cv2.medianBlur()` (5)
   - Gaussian blur with `cv2.GaussianBlur()` (5×5)
   - Bilateral filter with `cv2.bilateralFilter()` (9, 75, 75)
   - Simple thresholding: all five types (`THRESH_BINARY`, `THRESH_BINARY_INV`, `THRESH_TRUNC`,
     `THRESH_TOZERO`, `THRESH_TOZERO_INV`) at threshold 160 on the gradient image
-  - Adaptive thresholding on the unevenly lit page: the global binary threshold loses the dark
-    half of the page completely, while the adaptive mean and adaptive Gaussian results recover
-    the text everywhere — the comparison the manual describes
+  - Adaptive thresholding on the sunlit book page: the global binary threshold keeps only the
+    light/shadow bands and loses the text in them, while the adaptive mean and adaptive
+    Gaussian results recover the printed text across the whole page — the comparison the
+    manual describes
 - **Activity 2 — OpenCV Template Matching** (manual pp. 185–187)
-  - Single object: `cv.matchTemplate()` with `TM_CCOEFF` + `minMaxLoc()` finds the logo at
-    exactly (480, 236) in `headphone1.jpeg`; the rectangle is drawn there
-  - Multiple objects: `TM_CCOEFF_NORMED` with the manual's threshold 0.52 gives 95 points at or
-    above threshold, forming exactly 3 clusters — one on each headphone's logo in
-    `headphone2.jpeg` (peak score 0.9998)
+  - Single object: `cv.matchTemplate()` with `TM_CCOEFF` + `minMaxLoc()` finds the earcup template at
+    exactly (390, 500) in `headphone1.jpeg`; the rectangle is drawn there
+  - Multiple objects: `TM_CCOEFF_NORMED` with the manual's threshold 0.52 gives 1,224 points at
+    or above threshold, clustered on the three headphones' earcups in `headphone2.jpeg`
+    (peak score 0.9992)
 - **Lab Task 1 — Face recognition system using template matching** (manual p. 188)
   - A small database of two face templates is matched against a group photo with
     `TM_CCOEFF_NORMED` (threshold 0.9, one detection kept per face). Both known faces are
@@ -61,11 +62,12 @@ notebook are real results produced by running it (OpenCV 5.1.0).
 - The manual's template matching code uses `eval('cv.TM_CCOEFF')` /
   `eval('cv.TM_CCOEFF_NORMED')` and prints the full match result in the multiple-objects
   example; both are kept as printed (NumPy summarises the large result array when printing).
-- The manual's sample images are not distributed with it, so the images in this folder are
-  generated equivalents with the same filenames and roles. `dog.jpg` carries Gaussian and
-  salt-and-pepper noise so the smoothing filters have a visible effect; `logo1.jpeg` is an
-  exact crop of the emblem drawn in the headphone scenes, and the faces in `group_photo.jpg`
-  are the same images as the face templates, so template matching genuinely finds them.
+- The manual's sample images are not distributed with it, so real royalty-free
+  photographs are used under the manual's filenames and roles. `logo1.jpeg` is an exact
+  crop of the earcup grille in `headphone1.jpeg`, `headphone2.jpeg` places that same
+  photograph three times so the template appears at one scale throughout, and the face
+  templates are exact crops from `group_photo.jpg` — so template matching genuinely
+  finds every target.
 
 ## How to run
 
