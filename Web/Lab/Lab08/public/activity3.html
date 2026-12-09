@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity 3 - JSON Object</title>
+    <script src="jquery.min.js"></script>
+</head>
+<body>
+    <h2>Student Information</h2>
+    <div id="student"></div>
+
+    <script>
+        $(document).ready(function () {
+            const student = { name: "Muhammad Tariq", age: 45, marks: 85 };
+            $("#student").html(
+                "<p>Name: " + student.name + "</p>" +
+                "<p>Age: " + student.age + "</p>" +
+                "<p>Marks: " + student.marks + "</p>"
+            );
+        });
+    </script>
+</body>
+</html>

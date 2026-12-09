@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab Task 2 - Filterable Posts</title>
+    <script src="jquery.min.js"></script>
+</head>
+<body>
+    <h2>Posts</h2>
+    <input type="text" id="search" placeholder="Search by title..." size="40">
+    <ul id="postList"></ul>
+
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: "https://jsonplaceholder.typicode.com/posts",
+                method: "GET",
+                success: function (posts) {
+                    posts.forEach(function (post) {
+                        $("#postList").append("<li>" + post.title + "</li>");
+                    });
+                },
+                error: function () {
+                    $("#postList").html("<li>Error loading posts.</li>");
+                }
+            });
+
+            $("#search").on("keyup", function () {
+                const value = $(this).val().toLowerCase();
+                $("#postList li").filter(function () {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
