@@ -10,7 +10,7 @@ Code work of **Abdul Wahid (FA24-BAI-024)**, BS Artificial Intelligence at COMSA
 |---|---|---|
 | `PAI/` | Programming for AI (AIC270) | Labs 01–12, lab assignment notebooks, lab mid solution, Assignment 3 (TB chest X-ray CNN) |
 | `OS/` | Operating Systems (CSC322/323) | Lab code and programs |
-| `Web/` | Web Technologies (CSC336) | Pages, styles, Lab Assignment 01 and Lab Assignment 03 (Labs 08–09) code |
+| `Web/` | Web Technologies (CSC336) | Per-lab solutions under `Web/Lab/`, practice pages, Lab Assignment 01 and Lab Assignment 03 code |
 
 ## PAI Labs (AIC270)
 
@@ -32,6 +32,15 @@ Code work of **Abdul Wahid (FA24-BAI-024)**, BS Artificial Intelligence at COMSA
 | Lab | Topic |
 |---|---|
 | Lab 07 | Inter-Process Communication — shared memory and message passing (System V IPC) |
+
+## Web Labs (CSC336)
+
+Solutions follow the CSC336 Web Technologies Lab Manual (FA26): solved activities plus the graded lab tasks for each lab, in `Web/Lab/LabXX/`.
+
+| Lab | Topic |
+|---|---|
+| Lab 08 | jQuery, AJAX and JSON |
+| Lab 09 | Request/Response Handling on Server Side (Express.js) |
 
 ## Notes
 
