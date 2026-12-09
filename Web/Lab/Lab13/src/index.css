@@ -1,0 +1,171 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f3f4fb;
+  color: #212529;
+}
+
+.site-header {
+  background: #574cd6;
+  color: #ffffff;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.site-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+}
+
+.site-header .subtitle {
+  margin: 0;
+  opacity: 0.85;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.card-title {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  color: #574cd6;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.product-card h3 {
+  margin: 0 0 8px;
+}
+
+.product-card p {
+  margin: 4px 0;
+}
+
+.in-stock {
+  color: #1a7f37;
+  font-weight: 600;
+}
+
+.out-of-stock {
+  color: #b42318;
+  font-weight: 600;
+}
+
+.search-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.search-bar label {
+  font-weight: 600;
+}
+
+.search-bar input,
+.add-student-form input {
+  padding: 9px 10px;
+  border: 1px solid #c9ccd6;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.add-student-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.add-student-form input {
+  flex: 1 1 200px;
+}
+
+button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #6b63ff;
+  color: #ffffff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #574cd6;
+}
+
+.count-line {
+  color: #555b6e;
+  font-size: 0.9rem;
+}
+
+.student-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.student-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.student-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.student-meta {
+  color: #555b6e;
+  font-size: 0.88rem;
+}
+
+.remove-btn {
+  background: #b42318;
+}
+
+.remove-btn:hover {
+  background: #912018;
+}
+
+.empty-message {
+  color: #555b6e;
+  font-style: italic;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 18px 12px 26px;
+  color: #555b6e;
+  font-size: 0.9rem;
+}
