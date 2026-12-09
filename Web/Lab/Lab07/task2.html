@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 07 Task 2 - Resilient Course Registration</title>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; margin: 2rem auto; max-width: 760px; padding: 0 1rem; color: #1f2430; }
+  h1 { font-size: 1.4rem; }
+  form { display: grid; gap: 0.7rem; margin-top: 1rem; }
+  label { display: grid; gap: 0.25rem; font-weight: 600; }
+  input, select { padding: 0.55rem; border: 1px solid #c9ccd6; border-radius: 8px; font: inherit; }
+  button { padding: 0.6rem 1.2rem; border: 0; border-radius: 8px; background: #574cd6; color: #fff; cursor: pointer; justify-self: start; }
+  button:disabled { background: #9a97b8; cursor: not-allowed; }
+  button.secondary { background: #fff; color: #1f2430; border: 1px solid #c9ccd6; }
+  .error-text { color: #b3261e; }
+  #courseList li { margin: 0.25rem 0; }
+</style>
+</head>
+<body>
+<h1>Lab 07 - Task 2: Resilient Course Registration Interface</h1>
+<p>Courses (<code>courses.json</code>) and settings (<code>settings.json</code>) load concurrently with <code>Promise.all</code>. The settings file's <code>registrationOpen</code> flag enables or disables the Register button. Failed loads can be retried with Reload.</p>
+
+<p id="status" role="status">Loading...</p>
+<button id="reloadBtn" class="secondary" type="button">Reload data</button>
+
+<h2>Available courses</h2>
+<ul id="courseList"></ul>
+
+<form id="regForm">
+  <label>Full name
+    <input id="name" type="text" autocomplete="name">
+  </label>
+  <label>Email
+    <input id="email" type="email" autocomplete="email">
+  </label>
+  <label>Course
+    <select id="course"></select>
+  </label>
+  <button id="submitBtn" type="submit" disabled>Register</button>
+</form>
+
+<p class="hint">Note: this page must be served over HTTP (see README) because fetch cannot read local files from file://. The Register POST targets the endpoint named in settings.json; a plain static server has no such endpoint, so a submission there reports the HTTP failure and keeps your entries for another try.</p>
+
+<script src="task2-registration.js"></script>
+</body>
+</html>

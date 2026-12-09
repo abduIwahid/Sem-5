@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 07 Task 1 - Workshop Registration with Review List</title>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; margin: 2rem auto; max-width: 760px; padding: 0 1rem; color: #1f2430; }
+  h1 { font-size: 1.4rem; }
+  form { display: grid; gap: 0.7rem; }
+  label { display: grid; gap: 0.25rem; font-weight: 600; }
+  input, select { padding: 0.55rem; border: 1px solid #c9ccd6; border-radius: 8px; font: inherit; }
+  .error { color: #b3261e; font-size: 0.88rem; min-height: 1em; font-weight: 400; }
+  .hint { color: #5a6070; font-size: 0.88rem; font-weight: 400; }
+  button[type="submit"] { padding: 0.6rem 1.2rem; border: 0; border-radius: 8px; background: #574cd6; color: #fff; cursor: pointer; justify-self: start; }
+  .review-entry { border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.8rem; margin-bottom: 0.6rem; display: grid; gap: 0.35rem; background: #f3f4fb; }
+  .review-entry code { word-break: break-all; font-size: 0.85rem; }
+  .review-entry button { justify-self: start; padding: 0.35rem 0.8rem; border: 1px solid #c9ccd6; border-radius: 8px; background: #fff; cursor: pointer; }
+  ul { list-style: none; padding: 0; }
+</style>
+</head>
+<body>
+<h1>Lab 07 - Task 1: Workshop Registration with a Review List</h1>
+<p>Extends Activity 3 with a programme selector and a topic-tags field. A valid submission is added to the review list below; passwords are never stored or displayed.</p>
+
+<form id="workshopForm" novalidate>
+  <label>Full name
+    <input id="fullName" name="fullName" type="text" autocomplete="name">
+    <span class="error" data-error-for="fullName"></span>
+  </label>
+  <label>Email
+    <input id="email" name="email" type="email" autocomplete="email">
+    <span class="error" data-error-for="email"></span>
+  </label>
+  <label>Workshop code
+    <input id="code" name="code" type="text">
+    <span class="hint">Format: digit 1-4, two capitals, two digits, two capitals, three digits - e.g. 1AB23CD456</span>
+    <span class="error" data-error-for="code"></span>
+  </label>
+  <label>Programme
+    <select id="programme" name="programme">
+      <option value="">Select a programme</option>
+      <option value="BSCS">BSCS</option>
+      <option value="BSSE">BSSE</option>
+    </select>
+    <span class="error" data-error-for="programme"></span>
+  </label>
+  <label>Topic tags
+    <input id="tags" name="tags" type="text">
+    <span class="hint">Comma or semicolon separated - e.g. HTML, CSS ; JavaScript</span>
+    <span class="error" data-error-for="tags"></span>
+  </label>
+  <label>Password
+    <input id="password" name="password" type="password">
+    <span class="hint">10+ characters with upper/lowercase, a digit and a symbol (!@#$%), no spaces</span>
+    <span class="error" data-error-for="password"></span>
+  </label>
+  <label>Confirm password
+    <input id="confirm" name="confirm" type="password">
+    <span class="error" data-error-for="confirm"></span>
+  </label>
+  <button type="submit">Register</button>
+  <p id="status" role="status"></p>
+</form>
+
+<h2>Review list</h2>
+<p id="emptyNote">No registrations yet.</p>
+<ul id="reviewList"></ul>
+
+<script src="task1-workshop.js"></script>
+</body>
+</html>

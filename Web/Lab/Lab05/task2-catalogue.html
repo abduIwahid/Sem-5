@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexusStore — Product Catalogue with Mobile Filter Drawer</title>
+<!-- Tailwind Play CDN (as taught in the Lab 05 manual) -->
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+
+  <!-- Header: brand, search, cart (extends Activity 3) -->
+  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md px-4 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <a href="#" class="text-xl font-black text-white">NexusStore</a>
+      <input id="searchInput" type="text" placeholder="Search products..."
+             class="hidden sm:block bg-slate-800 text-white rounded-xl py-2 px-4 text-sm w-64 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      <span class="text-white text-sm font-semibold">Cart: <span id="cartCount">0</span> items</span>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto p-4">
+    <!-- Mobile-only Filters button: toggles the drawer below lg breakpoint -->
+    <button id="filterToggle" type="button" aria-expanded="false" aria-controls="filterPanel"
+            class="lg:hidden w-full mb-4 bg-slate-900 text-white font-bold py-2.5 px-4 rounded-xl hover:bg-slate-700 focus:outline-none focus:ring-4 focus:ring-indigo-400/50 active:scale-95 transition-all">
+      Filters
+    </button>
+
+    <div class="flex flex-col lg:flex-row gap-8">
+      <!-- Filter sidebar: hidden on small screens (the "drawer"), static on lg -->
+      <aside id="filterPanel" class="hidden lg:block w-full lg:w-64 shrink-0">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 class="font-bold mb-3">Category</h2>
+          <div class="space-y-2 text-sm" id="categoryFilters">
+            <label class="flex items-center gap-2"><input type="checkbox" class="category-filter accent-indigo-600" value="audio" checked> Audio</label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="category-filter accent-indigo-600" value="computing" checked> Computing</label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="category-filter accent-indigo-600" value="accessories" checked> Accessories</label>
+          </div>
+
+          <h2 class="font-bold mt-6 mb-3">Max price: $<span id="priceLabel">300</span></h2>
+          <input id="priceRange" type="range" min="20" max="300" step="10" value="300" class="w-full accent-indigo-600">
+          <div class="flex justify-between text-xs text-slate-500"><span>$20</span><span>$300</span></div>
+
+          <button id="clearFilters" type="button"
+                  class="mt-6 w-full border border-slate-300 rounded-xl py-2 text-sm font-semibold hover:bg-slate-100 active:scale-95 transition-all">
+            Clear filters
+          </button>
+        </div>
+      </aside>
+
+      <!-- Product grid -->
+      <main class="flex-1 min-w-0">
+        <p id="resultCount" class="text-sm text-slate-500 mb-4"></p>
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <article class="product-card group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm" data-category="audio" data-price="199" data-name="Pro Noise-Canceling Headset">
+            <div class="relative h-48 overflow-hidden">
+              <span class="absolute top-3 left-3 z-10 bg-indigo-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full">SALE</span>
+              <img src="https://picsum.photos/seed/nexus-headset/600/400" alt="Pro Noise-Canceling Headset" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold mb-2">Pro Noise-Canceling Headset</h3>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">$199</span>
+                <button type="button" class="add-to-cart bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl active:scale-95 transition-all" data-price="199">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm" data-category="computing" data-price="289" data-name="AeroBook 14 Laptop Stand Pro">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/nexus-laptop/600/400" alt="AeroBook 14 laptop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold mb-2">AeroBook 14 Laptop</h3>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">$289</span>
+                <button type="button" class="add-to-cart bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl active:scale-95 transition-all" data-price="289">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm" data-category="audio" data-price="59" data-name="Pulse Wireless Earbuds">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/nexus-earbuds/600/400" alt="Pulse Wireless Earbuds" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold mb-2">Pulse Wireless Earbuds</h3>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">$59</span>
+                <button type="button" class="add-to-cart bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl active:scale-95 transition-all" data-price="59">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm" data-category="accessories" data-price="35" data-name="Glide Wireless Mouse">
+            <div class="relative h-48 overflow-hidden">
+              <span class="absolute top-3 left-3 z-10 bg-emerald-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full">NEW</span>
+              <img src="https://picsum.photos/seed/nexus-mouse/600/400" alt="Glide Wireless Mouse" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold mb-2">Glide Wireless Mouse</h3>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">$35</span>
+                <button type="button" class="add-to-cart bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl active:scale-95 transition-all" data-price="35">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm" data-category="computing" data-price="149" data-name="ViewMax 24 Monitor">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/nexus-monitor/600/400" alt="ViewMax 24 Monitor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold mb-2">ViewMax 24 Monitor</h3>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">$149</span>
+                <button type="button" class="add-to-cart bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl active:scale-95 transition-all" data-price="149">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm" data-category="accessories" data-price="25" data-name="KeyForge Wrist Rest">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/nexus-wrist/600/400" alt="KeyForge Wrist Rest" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold mb-2">KeyForge Wrist Rest</h3>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">$25</span>
+                <button type="button" class="add-to-cart bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl active:scale-95 transition-all" data-price="25">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <p id="noResults" class="hidden text-center text-slate-500 py-10">No products match the current filters.</p>
+      </main>
+    </div>
+  </div>
+
+  <!-- Sticky cart summary (Activity 3 pattern) -->
+  <div class="sticky bottom-4 max-w-xl mx-auto w-full px-4 mt-6">
+    <div class="bg-indigo-600/95 text-white p-4 rounded-2xl flex items-center justify-between shadow-lg">
+      <div>
+        <p class="text-xs">Selected Items (<span id="summaryCount">0</span>)</p>
+        <p class="font-black" id="summaryTotal">$0.00 USD</p>
+      </div>
+      <button type="button" class="bg-white text-indigo-950 font-black text-xs px-5 py-2.5 rounded-xl hover:bg-indigo-50 active:scale-95 transition-all">Checkout Order</button>
+    </div>
+  </div>
+
+<script>
+  // --- Mobile filter drawer toggle (Tailwind + vanilla JS, per Lab 05 Task 2) ---
+  var toggleBtn = document.getElementById('filterToggle');
+  var panel = document.getElementById('filterPanel');
+  toggleBtn.addEventListener('click', function () {
+    var isHidden = panel.classList.toggle('hidden');
+    toggleBtn.setAttribute('aria-expanded', String(!isHidden));
+  });
+
+  // --- Working filters: category checkboxes + max-price range + search ---
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.product-card'));
+  var priceRange = document.getElementById('priceRange');
+  var priceLabel = document.getElementById('priceLabel');
+  var searchInput = document.getElementById('searchInput');
+  var resultCount = document.getElementById('resultCount');
+  var noResults = document.getElementById('noResults');
+
+  function applyFilters() {
+    var checked = Array.prototype.slice
+      .call(document.querySelectorAll('.category-filter:checked'))
+      .map(function (box) { return box.value; });
+    var maxPrice = Number(priceRange.value);
+    var query = searchInput.value.trim().toLowerCase();
+    priceLabel.textContent = maxPrice;
+
+    var visible = 0;
+    cards.forEach(function (card) {
+      var show = checked.indexOf(card.dataset.category) !== -1
+        && Number(card.dataset.price) <= maxPrice
+        && card.dataset.name.toLowerCase().indexOf(query) !== -1;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    resultCount.textContent = 'Showing ' + visible + ' of ' + cards.length + ' products';
+    noResults.classList.toggle('hidden', visible !== 0);
+  }
+
+  document.querySelectorAll('.category-filter').forEach(function (box) {
+    box.addEventListener('change', applyFilters);
+  });
+  priceRange.addEventListener('input', applyFilters);
+  searchInput.addEventListener('input', applyFilters);
+  document.getElementById('clearFilters').addEventListener('click', function () {
+    document.querySelectorAll('.category-filter').forEach(function (box) { box.checked = true; });
+    priceRange.value = 300;
+    searchInput.value = '';
+    applyFilters();
+  });
+  applyFilters();
+
+  // --- Cart: Add to Cart updates header count and sticky summary ---
+  var cartItems = 0, cartTotal = 0;
+  document.querySelectorAll('.add-to-cart').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      cartItems++;
+      cartTotal += Number(btn.dataset.price);
+      document.getElementById('cartCount').textContent = cartItems;
+      document.getElementById('summaryCount').textContent = cartItems;
+      document.getElementById('summaryTotal').textContent = '$' + cartTotal.toFixed(2) + ' USD';
+    });
+  });
+</script>
+</body>
+</html>
