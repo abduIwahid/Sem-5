@@ -24,7 +24,7 @@ The Web labs are separate Node.js projects, and `node_modules` is not stored in 
 
 | Folder | Subject | What's inside |
 |---|---|---|
-| `PAI/` | Programming for AI (AIC270) | Labs 01–12, lab assignment notebooks, lab mid solution, Assignment 3 (TB chest X-ray CNN), Assignment 3 EDA (AI4I predictive maintenance), Lab Assignment 4 (face recognition by template matching) |
+| `PAI/` | Programming for AI (AIC270) | Labs 01–12, lab assignment notebooks, lab mid solution, Assignment 3 (TB chest X-ray CNN), Assignment 3 EDA (AI4I predictive maintenance), Assignment 4 (YOLO + Haar eyes + CamShift smart camera), Lab Assignment 4 (face recognition by template matching) |
 | `OS/` | Operating Systems (CSC322/323) | Lab code and programs |
 | `Web/` | Web Technologies (CSC336) | Per-lab solutions under `Web/Lab/`, practice pages, Lab Assignment 01 and Lab Assignment 03 code |
 
