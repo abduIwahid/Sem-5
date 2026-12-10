@@ -2,6 +2,8 @@
 REM One-time setup for the Sem-5 repo.
 REM Run this ONCE after cloning: double-click install-all.bat (or run it from cmd).
 REM It runs `npm install` in every project folder that has a package.json.
+REM It never enters node_modules, and projects that are already installed
+REM (node_modules present) are skipped.
 REM After that, just run `node server.js` inside any project folder.
 
 setlocal EnableDelayedExpansion
@@ -22,28 +24,34 @@ echo Installing dependencies for every project (one-time only)...
 echo.
 
 set COUNT=0
+set SKIPPED=0
 set FAILED=0
 for /r %%F in (package.json) do (
-  echo %%F | findstr /i /c:"node_modules" >nul
-  if errorlevel 1 (
-    set /a COUNT+=1
-    echo ------------------------------------------------------------
-    echo [!COUNT!] %%~dpF
-    pushd "%%~dpF"
-    call npm install
-    if errorlevel 1 (
-      echo FAILED: %%~dpF
-      set /a FAILED+=1
+  set "DIRPATH=%%~dpF"
+  if "!DIRPATH:node_modules=!"=="!DIRPATH!" (
+    if exist "%%~dpFnode_modules\" (
+      set /a SKIPPED+=1
+      echo SKIP already installed: %%~dpF
     ) else (
-      echo OK: %%~dpF
+      set /a COUNT+=1
+      echo ------------------------------------------------------------
+      echo [!COUNT!] %%~dpF
+      pushd "%%~dpF"
+      call npm install
+      if errorlevel 1 (
+        echo FAILED: %%~dpF
+        set /a FAILED+=1
+      ) else (
+        echo OK: %%~dpF
+      )
+      popd
     )
-    popd
   )
 )
 
 echo ------------------------------------------------------------
 if "%FAILED%"=="0" (
-  echo DONE. Dependencies installed for all %COUNT% projects.
+  echo DONE. %COUNT% projects installed, %SKIPPED% already installed and skipped.
   echo From now on, just run:  node server.js   inside any project folder.
 ) else (
   echo DONE WITH ERRORS: %FAILED% of %COUNT% projects failed to install.

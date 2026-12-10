@@ -2,6 +2,8 @@
 # One-time setup for the Sem-5 repo.
 # Run this ONCE after cloning:  bash install-all.sh
 # It runs `npm install` in every project folder that has a package.json.
+# It never enters node_modules, and projects that are already installed
+# (node_modules present) are skipped.
 # After that, just run `node server.js` inside any project folder.
 
 set -u
@@ -19,8 +21,14 @@ echo
 
 FAILED=0
 COUNT=0
+SKIPPED=0
 while IFS= read -r pkg; do
   dir=$(dirname "$pkg")
+  if [ -d "$dir/node_modules" ]; then
+    SKIPPED=$((SKIPPED + 1))
+    echo "SKIP already installed: $dir"
+    continue
+  fi
   COUNT=$((COUNT + 1))
   echo "------------------------------------------------------------"
   echo "[$COUNT] $dir"
@@ -30,11 +38,11 @@ while IFS= read -r pkg; do
     echo "FAILED: $dir"
     FAILED=$((FAILED + 1))
   fi
-done < <(find . -name package.json -not -path "*/node_modules/*" | sort)
+done < <(find . -name node_modules -prune -o -name package.json -print | sort)
 
 echo "------------------------------------------------------------"
 if [ "$FAILED" -eq 0 ]; then
-  echo "DONE. Dependencies installed for all $COUNT projects."
+  echo "DONE. $COUNT projects installed, $SKIPPED already installed and skipped."
   echo "From now on, just run:  node server.js   inside any project folder."
 else
   echo "DONE WITH ERRORS: $FAILED of $COUNT projects failed to install."
