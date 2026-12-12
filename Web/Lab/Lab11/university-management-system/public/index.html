@@ -9,15 +9,15 @@
   <style>
     /* Aurora palette: primary blue #3385F0, deep navy sidebar, soft blue-grey canvas */
     :root {
-      --primary: #3385F0;
-      --primary-dark: #1F6FDB;
-      --navy: #0E1E3A;
-      --navy-soft: #16294D;
-      --canvas: #F2F6FC;
+      --primary: #8A1538;
+      --primary-dark: #6E102C;
+      --navy: #2B0E16;
+      --navy-soft: #3D1622;
+      --canvas: #FAF6EF;
       --card: #FFFFFF;
       --ink: #14213D;
       --muted: #64748B;
-      --border: #E2EAF4;
+      --border: #EBDFD2;
       --green: #16A34A;
       --green-bg: #DCFCE7;
       --red: #DC2626;
@@ -91,7 +91,7 @@
     .stat-icon svg { width: 24px; height: 24px; }
     .stat .value { font-size: 24px; font-weight: 800; line-height: 1; }
     .stat .label { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 5px; }
-    .icon-blue { background: #E3EEFD; color: var(--primary); }
+    .icon-blue { background: #F6E3E9; color: var(--primary); }
     .icon-violet { background: var(--violet-bg); color: var(--violet); }
     .icon-green { background: var(--green-bg); color: var(--green); }
     .icon-amber { background: var(--amber-bg); color: var(--amber); }
@@ -111,7 +111,7 @@
       border-radius: 10px; font-size: 14px; font-family: inherit;
       outline: none; background: #FBFDFF;
     }
-    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(51,133,240,0.15); }
+    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(138,21,56,0.15); }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     button.primary {
       padding: 13px; border: none; border-radius: 10px;
@@ -129,17 +129,17 @@
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #F7FAFE; }
-    tbody tr:hover td { background: #F2F7FE; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #FBF7F0; }
+    tbody tr:hover td { background: #FAF3E8; }
     .avatar {
       width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
-      background: #E3EEFD; color: var(--primary-dark);
+      background: #F6E3E9; color: var(--primary-dark);
       display: inline-flex; align-items: center; justify-content: center;
       font-weight: 800; font-size: 13px; margin-right: 10px; vertical-align: middle;
     }
     .pill {
       display: inline-block; padding: 3px 10px; border-radius: 999px;
-      background: #E3EEFD; color: var(--primary-dark);
+      background: #F6E3E9; color: var(--primary-dark);
       font-size: 12px; font-weight: 700;
     }
     .delete-btn {
