@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Student Information Management System</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #eef2f7;
+      color: #1f2937;
+      padding: 32px 16px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 28px; color: #1e3a5f; }
+    header p { color: #6b7280; margin-top: 6px; }
+    .status {
+      display: inline-block; margin-top: 12px; padding: 6px 14px;
+      border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: #e5e7eb; color: #374151;
+    }
+    .status.ok { background: #d1fae5; color: #065f46; }
+    .status.fail { background: #fee2e2; color: #991b1b; }
+    .card {
+      background: #ffffff; border-radius: 12px; padding: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06); margin-bottom: 24px;
+    }
+    .card h2 { font-size: 18px; color: #1e3a5f; margin-bottom: 16px; }
+    form {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #374151; }
+    input, select {
+      width: 100%; padding: 10px 12px; border: 1px solid #d1d5db;
+      border-radius: 8px; font-size: 14px; outline: none;
+    }
+    input:focus, select:focus { border-color: #2563eb; }
+    button {
+      grid-column: 1 / -1; padding: 12px; border: none; border-radius: 8px;
+      background: #2563eb; color: #ffffff; font-size: 15px; font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    .message { grid-column: 1 / -1; font-size: 14px; min-height: 18px; }
+    .message.ok { color: #065f46; }
+    .message.fail { color: #991b1b; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e5e7eb; }
+    th { background: #1e3a5f; color: #ffffff; }
+    tr:hover td { background: #f3f6fb; }
+    .empty { text-align: center; color: #6b7280; padding: 20px 0; }
+    @media (max-width: 640px) {
+      form { grid-template-columns: 1fr; }
+      .table-wrap { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>University Student Information Management System</h1>
+      <p>Student records stored in PostgreSQL, served by Node.js and Express</p>
+      <span id="dbStatus" class="status">Checking database...</span>
+    </header>
+
+    <section class="card">
+      <h2>Add New Student</h2>
+      <form id="studentForm">
+        <div>
+          <label for="full_name">Full Name</label>
+          <input id="full_name" name="full_name" type="text" placeholder="e.g. Abdul Wahid" required />
+        </div>
+        <div>
+          <label for="registration_no">Registration No</label>
+          <input id="registration_no" name="registration_no" type="text" placeholder="e.g. FA24-BAI-024" required />
+        </div>
+        <div>
+          <label for="department">Department</label>
+          <select id="department" name="department" required>
+            <option value="">Select department</option>
+            <option>Artificial Intelligence</option>
+            <option>Computer Science</option>
+            <option>Software Engineering</option>
+            <option>Electrical Engineering</option>
+            <option>Mathematics</option>
+            <option>Management Sciences</option>
+          </select>
+        </div>
+        <div>
+          <label for="semester">Semester</label>
+          <input id="semester" name="semester" type="number" min="1" max="8" placeholder="e.g. 5" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="e.g. fa24-bai-024@cuiatk.edu.pk" required />
+        </div>
+        <div>
+          <label for="contact">Contact</label>
+          <input id="contact" name="contact" type="text" placeholder="e.g. 03001234567" />
+        </div>
+        <p id="formMessage" class="message"></p>
+        <button type="submit">Add Student</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Student Records (<span id="totalCount">0</span>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full Name</th>
+              <th>Registration No</th>
+              <th>Department</th>
+              <th>Semester</th>
+              <th>Email</th>
+              <th>Contact</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+        <p id="emptyMessage" class="empty" hidden>No student records found.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const dbStatus = document.getElementById("dbStatus");
+    const studentTable = document.getElementById("studentTable");
+    const totalCount = document.getElementById("totalCount");
+    const emptyMessage = document.getElementById("emptyMessage");
+    const form = document.getElementById("studentForm");
+    const formMessage = document.getElementById("formMessage");
+
+    async function checkDatabase() {
+      try {
+        const response = await fetch("/health/db");
+        if (!response.ok) throw new Error("Database check failed");
+        dbStatus.textContent = "Database connected";
+        dbStatus.className = "status ok";
+      } catch (error) {
+        dbStatus.textContent = "Database not connected";
+        dbStatus.className = "status fail";
+      }
+    }
+
+    async function loadStudents() {
+      try {
+        const response = await fetch("/students");
+        if (!response.ok) throw new Error("Failed to load students");
+        const students = await response.json();
+        totalCount.textContent = students.length;
+        emptyMessage.hidden = students.length > 0;
+        studentTable.innerHTML = students
+          .map(
+            (s) => `<tr>
+              <td>${s.student_id}</td>
+              <td>${s.full_name}</td>
+              <td>${s.registration_no}</td>
+              <td>${s.department}</td>
+              <td>${s.semester}</td>
+              <td>${s.email}</td>
+              <td>${s.contact ?? ""}</td>
+            </tr>`
+          )
+          .join("");
+      } catch (error) {
+        emptyMessage.hidden = false;
+        emptyMessage.textContent = "Could not load student records.";
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      formMessage.textContent = "";
+      formMessage.className = "message";
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.semester = Number(data.semester);
+
+      try {
+        const response = await fetch("/students", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || result.message);
+
+        formMessage.textContent = "Student added successfully.";
+        formMessage.className = "message ok";
+        form.reset();
+        loadStudents();
+      } catch (error) {
+        formMessage.textContent = "Error: " + error.message;
+        formMessage.className = "message fail";
+      }
+    });
+
+    checkDatabase();
+    loadStudents();
+  </script>
+</body>
+</html>
