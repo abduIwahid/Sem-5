@@ -32,7 +32,7 @@ app.get("/students", async (req, res) => {
       `SELECT * FROM students
        WHERE (full_name ILIKE $1 OR registration_no ILIKE $1 OR email ILIKE $1)
          AND ($2 = '' OR department = $2)
-       ORDER BY student_id`,
+       ORDER BY full_name ASC`,
       [`%${search}%`, department]
     );
     res.json(result.rows);
