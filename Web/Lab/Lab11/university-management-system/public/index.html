@@ -51,6 +51,15 @@
     th { background: #1e3a5f; color: #ffffff; }
     tr:hover td { background: #f3f6fb; }
     .empty { text-align: center; color: #6b7280; padding: 20px 0; }
+    .toolbar { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .toolbar input { flex: 2; min-width: 200px; }
+    .toolbar select { flex: 1; min-width: 180px; }
+    .delete-btn {
+      padding: 6px 12px; border: none; border-radius: 6px;
+      background: #fee2e2; color: #991b1b; font-size: 13px;
+      font-weight: 600; cursor: pointer; width: auto;
+    }
+    .delete-btn:hover { background: #fecaca; }
     @media (max-width: 640px) {
       form { grid-template-columns: 1fr; }
       .table-wrap { overflow-x: auto; }
@@ -107,6 +116,18 @@
 
     <section class="card">
       <h2>Student Records (<span id="totalCount">0</span>)</h2>
+      <div class="toolbar">
+        <input id="searchInput" type="text" placeholder="Search by name, registration no or email..." />
+        <select id="departmentFilter">
+          <option value="">All Departments</option>
+          <option>Artificial Intelligence</option>
+          <option>Computer Science</option>
+          <option>Software Engineering</option>
+          <option>Electrical Engineering</option>
+          <option>Mathematics</option>
+          <option>Management Sciences</option>
+        </select>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -118,6 +139,7 @@
               <th>Semester</th>
               <th>Email</th>
               <th>Contact</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody id="studentTable"></tbody>
@@ -147,9 +169,16 @@
       }
     }
 
+    const searchInput = document.getElementById("searchInput");
+    const departmentFilter = document.getElementById("departmentFilter");
+
     async function loadStudents() {
+      const params = new URLSearchParams({
+        search: searchInput.value.trim(),
+        department: departmentFilter.value,
+      });
       try {
-        const response = await fetch("/students");
+        const response = await fetch("/students?" + params.toString());
         if (!response.ok) throw new Error("Failed to load students");
         const students = await response.json();
         totalCount.textContent = students.length;
@@ -164,6 +193,7 @@
               <td>${s.semester}</td>
               <td>${s.email}</td>
               <td>${s.contact ?? ""}</td>
+              <td><button class="delete-btn" onclick="deleteStudent(${s.student_id}, '${s.full_name}')">Delete</button></td>
             </tr>`
           )
           .join("");
@@ -199,6 +229,20 @@
         formMessage.className = "message fail";
       }
     });
+
+    async function deleteStudent(id, name) {
+      if (!confirm(`Delete ${name}? This cannot be undone.`)) return;
+      try {
+        const response = await fetch("/students/" + id, { method: "DELETE" });
+        if (!response.ok) throw new Error("Delete failed");
+        loadStudents();
+      } catch (error) {
+        alert("Error: " + error.message);
+      }
+    }
+
+    searchInput.addEventListener("input", loadStudents);
+    departmentFilter.addEventListener("change", loadStudents);
 
     checkDatabase();
     loadStudents();

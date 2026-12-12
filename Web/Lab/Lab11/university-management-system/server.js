@@ -24,11 +24,16 @@ app.get("/health/db", async (req, res) => {
   }
 });
 
-// Get all students
+// Get all students (optional ?search= and ?department= filters)
 app.get("/students", async (req, res) => {
+  const { search = "", department = "" } = req.query;
   try {
     const result = await pool.query(
-      "SELECT * FROM students ORDER BY student_id"
+      `SELECT * FROM students
+       WHERE (full_name ILIKE $1 OR registration_no ILIKE $1 OR email ILIKE $1)
+         AND ($2 = '' OR department = $2)
+       ORDER BY student_id`,
+      [`%${search}%`, department]
     );
     res.json(result.rows);
   } catch (error) {
@@ -54,6 +59,26 @@ app.post("/students", async (req, res) => {
     console.error(error);
     res.status(500).json({
       message: "Failed to add student",
+      error: error.message,
+    });
+  }
+});
+
+// Delete a student
+app.delete("/students/:id", async (req, res) => {
+  try {
+    const result = await pool.query(
+      "DELETE FROM students WHERE student_id = $1 RETURNING *",
+      [req.params.id]
+    );
+    if (result.rowCount === 0) {
+      return res.status(404).json({ message: "Student not found" });
+    }
+    res.json({ message: "Student deleted successfully" });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      message: "Failed to delete student",
       error: error.message,
     });
   }
