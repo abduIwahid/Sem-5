@@ -4,91 +4,271 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>University Student Information Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Aurora palette: primary blue #3385F0, deep navy sidebar, soft blue-grey canvas */
+    :root {
+      --primary: #3385F0;
+      --primary-dark: #1F6FDB;
+      --navy: #0E1E3A;
+      --navy-soft: #16294D;
+      --canvas: #F2F6FC;
+      --card: #FFFFFF;
+      --ink: #14213D;
+      --muted: #64748B;
+      --border: #E2EAF4;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --violet: #7C3AED;
+      --violet-bg: #EDE9FE;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "Segoe UI", Arial, sans-serif;
-      background: #f4f1ea;
-      color: #1f2937;
-      padding: 32px 16px;
+      font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      display: flex;
+      min-height: 100vh;
     }
-    .container { max-width: 960px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 28px; }
-    header h1 { font-size: 28px; color: #0f3d3e; }
-    header p { color: #6b7280; margin-top: 6px; }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      width: 248px; flex-shrink: 0;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-soft) 100%);
+      color: #fff; padding: 28px 20px;
+      display: flex; flex-direction: column; gap: 28px;
+      position: sticky; top: 0; height: 100vh;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px;
+    }
+    .brand h1 { font-size: 16px; line-height: 1.25; }
+    .brand p { font-size: 11px; color: #93A7C4; margin-top: 2px; }
+    .nav { display: flex; flex-direction: column; gap: 6px; }
+    .nav a {
+      color: #C3D2E8; text-decoration: none; font-size: 14px; font-weight: 600;
+      padding: 11px 14px; border-radius: 10px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav a:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .nav a.active { background: var(--primary); color: #fff; }
+    .sidebar-foot { margin-top: auto; font-size: 12px; color: #93A7C4; line-height: 1.6; }
     .status {
-      display: inline-block; margin-top: 12px; padding: 6px 14px;
-      border-radius: 999px; font-size: 13px; font-weight: 600;
-      background: #e5e7eb; color: #374151;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      background: rgba(255,255,255,0.10); color: #E2EAF4;
     }
-    .status.ok { background: #d1fae5; color: #065f46; }
-    .status.fail { background: #fee2e2; color: #991b1b; }
+    .status .dot { width: 9px; height: 9px; border-radius: 50%; background: #F59E0B; }
+    .status.ok .dot { background: #22C55E; }
+    .status.fail .dot { background: #EF4444; }
+
+    /* ---------- Main ---------- */
+    .main { flex: 1; padding: 30px 34px; min-width: 0; }
+    .topbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .topbar h2 { font-size: 26px; font-weight: 800; }
+    .topbar p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 20px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .stat-icon {
+      width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .stat-icon svg { width: 24px; height: 24px; }
+    .stat .value { font-size: 24px; font-weight: 800; line-height: 1; }
+    .stat .label { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 5px; }
+    .icon-blue { background: #E3EEFD; color: var(--primary); }
+    .icon-violet { background: var(--violet-bg); color: var(--violet); }
+    .icon-green { background: var(--green-bg); color: var(--green); }
+    .icon-amber { background: var(--amber-bg); color: var(--amber); }
+
+    .grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
     .card {
-      background: #ffffff; border-radius: 12px; padding: 24px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06); margin-bottom: 24px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
     }
-    .card h2 { font-size: 18px; color: #0f3d3e; margin-bottom: 16px; }
-    form {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
-    }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #374151; }
+    .card h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .card .sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+    form { display: flex; flex-direction: column; gap: 14px; }
+    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: #334155; }
     input, select {
-      width: 100%; padding: 10px 12px; border: 1px solid #d1d5db;
-      border-radius: 8px; font-size: 14px; outline: none;
+      width: 100%; padding: 11px 13px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 14px; font-family: inherit;
+      outline: none; background: #FBFDFF;
     }
-    input:focus, select:focus { border-color: #0e7c66; }
-    button {
-      grid-column: 1 / -1; padding: 12px; border: none; border-radius: 8px;
-      background: #0e7c66; color: #ffffff; font-size: 15px; font-weight: 600;
-      cursor: pointer;
+    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(51,133,240,0.15); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    button.primary {
+      padding: 13px; border: none; border-radius: 10px;
+      background: var(--primary); color: #fff;
+      font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer;
     }
-    button:hover { background: #0a5f4e; }
-    .message { grid-column: 1 / -1; font-size: 14px; min-height: 18px; }
-    .message.ok { color: #065f46; }
-    .message.fail { color: #991b1b; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e5e7eb; }
-    th { background: #0f3d3e; color: #ffffff; }
-    tr:hover td { background: #eef6f3; }
-    .empty { text-align: center; color: #6b7280; padding: 20px 0; }
+    button.primary:hover { background: var(--primary-dark); }
+    .message { font-size: 13px; font-weight: 600; min-height: 16px; }
+    .message.ok { color: var(--green); }
+    .message.fail { color: var(--red); }
+
     .toolbar { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
     .toolbar input { flex: 2; min-width: 200px; }
     .toolbar select { flex: 1; min-width: 180px; }
-    .delete-btn {
-      padding: 6px 12px; border: none; border-radius: 6px;
-      background: #fee2e2; color: #991b1b; font-size: 13px;
-      font-weight: 600; cursor: pointer; width: auto;
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #F7FAFE; }
+    tbody tr:hover td { background: #F2F7FE; }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      background: #E3EEFD; color: var(--primary-dark);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; margin-right: 10px; vertical-align: middle;
     }
-    .delete-btn:hover { background: #fecaca; }
-    @media (max-width: 640px) {
-      form { grid-template-columns: 1fr; }
-      .table-wrap { overflow-x: auto; }
+    .pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: #E3EEFD; color: var(--primary-dark);
+      font-size: 12px; font-weight: 700;
+    }
+    .delete-btn {
+      padding: 6px 12px; border: none; border-radius: 8px;
+      background: var(--red-bg); color: var(--red);
+      font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
+    }
+    .delete-btn:hover { background: #FECACA; }
+    .empty { text-align: center; color: var(--muted); padding: 28px 0; font-size: 14px; }
+
+    @media (max-width: 1024px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .main { padding: 20px 16px; }
+      .stats { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>University Student Information Management System</h1>
-      <p>Student records stored in PostgreSQL, served by Node.js and Express</p>
-      <span id="dbStatus" class="status">Checking database...</span>
-    </header>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">U</div>
+      <div>
+        <h1>University Student<br />Management</h1>
+        <p>PostgreSQL + Node.js + Express</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#" class="active">Dashboard</a>
+      <a href="#addStudent">Add Student</a>
+      <a href="#records">Student Records</a>
+      <a href="/health/db" target="_blank">Database Health</a>
+    </nav>
+    <div class="sidebar-foot">
+      <span id="dbStatus" class="status"><span class="dot"></span>Checking database...</span>
+      <p style="margin-top:14px;">Web Technologies — Lab 11<br />University Student Information<br />Management System</p>
+    </div>
+  </aside>
 
-    <section class="card">
-      <h2>Add New Student</h2>
-      <form id="studentForm">
-        <div>
-          <label for="full_name">Full Name</label>
-          <input id="full_name" name="full_name" type="text" placeholder="e.g. Abdul Wahid" required />
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h2>Student Dashboard</h2>
+        <p>Manage student records stored in the university_management database.</p>
+      </div>
+    </div>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-icon icon-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
-        <div>
-          <label for="registration_no">Registration No</label>
-          <input id="registration_no" name="registration_no" type="text" placeholder="e.g. FA24-BAI-024" required />
+        <div><div class="value" id="statTotal">0</div><div class="label">Total Students</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon icon-violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
         </div>
-        <div>
-          <label for="department">Department</label>
-          <select id="department" name="department" required>
-            <option value="">Select department</option>
+        <div><div class="value" id="statDepartments">0</div><div class="label">Departments</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/></svg>
+        </div>
+        <div><div class="value" id="statSemester5">0</div><div class="label">Semester 5 Students</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon icon-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>
+        </div>
+        <div><div class="value" id="statDb">—</div><div class="label">Database Status</div></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card" id="addStudent">
+        <h3>Add New Student</h3>
+        <p class="sub">The record is saved directly in PostgreSQL.</p>
+        <form id="studentForm">
+          <div>
+            <label for="full_name">Full Name</label>
+            <input id="full_name" name="full_name" type="text" placeholder="e.g. Abdul Wahid" required />
+          </div>
+          <div>
+            <label for="registration_no">Registration No</label>
+            <input id="registration_no" name="registration_no" type="text" placeholder="e.g. FA24-BAI-024" required />
+          </div>
+          <div class="row2">
+            <div>
+              <label for="department">Department</label>
+              <select id="department" name="department" required>
+                <option value="">Select</option>
+                <option>Artificial Intelligence</option>
+                <option>Computer Science</option>
+                <option>Software Engineering</option>
+                <option>Electrical Engineering</option>
+                <option>Mathematics</option>
+                <option>Management Sciences</option>
+              </select>
+            </div>
+            <div>
+              <label for="semester">Semester</label>
+              <input id="semester" name="semester" type="number" min="1" max="8" placeholder="5" required />
+            </div>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="e.g. fa24-bai-024@cuiatk.edu.pk" required />
+          </div>
+          <div>
+            <label for="contact">Contact</label>
+            <input id="contact" name="contact" type="text" placeholder="e.g. 03001234567" />
+          </div>
+          <p id="formMessage" class="message"></p>
+          <button type="submit" class="primary">Add Student</button>
+        </form>
+      </section>
+
+      <section class="card" id="records">
+        <h3>Student Records</h3>
+        <p class="sub">Shown in alphabetical order. Search and filter run on the server.</p>
+        <div class="toolbar">
+          <input id="searchInput" type="text" placeholder="Search by name, registration no or email..." />
+          <select id="departmentFilter">
+            <option value="">All Departments</option>
             <option>Artificial Intelligence</option>
             <option>Computer Science</option>
             <option>Software Engineering</option>
@@ -97,80 +277,53 @@
             <option>Management Sciences</option>
           </select>
         </div>
-        <div>
-          <label for="semester">Semester</label>
-          <input id="semester" name="semester" type="number" min="1" max="8" placeholder="e.g. 5" required />
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Registration No</th>
+                <th>Department</th>
+                <th>Semester</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+          </table>
+          <p id="emptyMessage" class="empty" hidden>No student records found.</p>
         </div>
-        <div>
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" placeholder="e.g. fa24-bai-024@cuiatk.edu.pk" required />
-        </div>
-        <div>
-          <label for="contact">Contact</label>
-          <input id="contact" name="contact" type="text" placeholder="e.g. 03001234567" />
-        </div>
-        <p id="formMessage" class="message"></p>
-        <button type="submit">Add Student</button>
-      </form>
-    </section>
-
-    <section class="card">
-      <h2>Student Records (<span id="totalCount">0</span>)</h2>
-      <div class="toolbar">
-        <input id="searchInput" type="text" placeholder="Search by name, registration no or email..." />
-        <select id="departmentFilter">
-          <option value="">All Departments</option>
-          <option>Artificial Intelligence</option>
-          <option>Computer Science</option>
-          <option>Software Engineering</option>
-          <option>Electrical Engineering</option>
-          <option>Mathematics</option>
-          <option>Management Sciences</option>
-        </select>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Full Name</th>
-              <th>Registration No</th>
-              <th>Department</th>
-              <th>Semester</th>
-              <th>Email</th>
-              <th>Contact</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="studentTable"></tbody>
-        </table>
-        <p id="emptyMessage" class="empty" hidden>No student records found.</p>
-      </div>
-    </section>
-  </div>
+      </section>
+    </div>
+  </main>
 
   <script>
     const dbStatus = document.getElementById("dbStatus");
     const studentTable = document.getElementById("studentTable");
-    const totalCount = document.getElementById("totalCount");
     const emptyMessage = document.getElementById("emptyMessage");
     const form = document.getElementById("studentForm");
     const formMessage = document.getElementById("formMessage");
+    const searchInput = document.getElementById("searchInput");
+    const departmentFilter = document.getElementById("departmentFilter");
+
+    function initials(name) {
+      return name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+    }
 
     async function checkDatabase() {
       try {
         const response = await fetch("/health/db");
         if (!response.ok) throw new Error("Database check failed");
-        dbStatus.textContent = "Database connected";
+        dbStatus.innerHTML = '<span class="dot"></span>Database connected';
         dbStatus.className = "status ok";
+        document.getElementById("statDb").textContent = "Online";
       } catch (error) {
-        dbStatus.textContent = "Database not connected";
+        dbStatus.innerHTML = '<span class="dot"></span>Database not connected';
         dbStatus.className = "status fail";
+        document.getElementById("statDb").textContent = "Offline";
       }
     }
-
-    const searchInput = document.getElementById("searchInput");
-    const departmentFilter = document.getElementById("departmentFilter");
 
     async function loadStudents() {
       const params = new URLSearchParams({
@@ -181,16 +334,21 @@
         const response = await fetch("/students?" + params.toString());
         if (!response.ok) throw new Error("Failed to load students");
         const students = await response.json();
-        totalCount.textContent = students.length;
+
+        document.getElementById("statTotal").textContent = students.length;
+        document.getElementById("statDepartments").textContent =
+          new Set(students.map((s) => s.department)).size;
+        document.getElementById("statSemester5").textContent =
+          students.filter((s) => s.semester === 5).length;
+
         emptyMessage.hidden = students.length > 0;
         studentTable.innerHTML = students
           .map(
             (s) => `<tr>
-              <td>${s.student_id}</td>
-              <td>${s.full_name}</td>
+              <td><span class="avatar">${initials(s.full_name)}</span><strong>${s.full_name}</strong></td>
               <td>${s.registration_no}</td>
               <td>${s.department}</td>
-              <td>${s.semester}</td>
+              <td><span class="pill">Semester ${s.semester}</span></td>
               <td>${s.email}</td>
               <td>${s.contact ?? ""}</td>
               <td><button class="delete-btn" onclick="deleteStudent(${s.student_id}, '${s.full_name}')">Delete</button></td>
@@ -200,6 +358,17 @@
       } catch (error) {
         emptyMessage.hidden = false;
         emptyMessage.textContent = "Could not load student records.";
+      }
+    }
+
+    async function deleteStudent(id, name) {
+      if (!confirm(`Delete ${name}? This cannot be undone.`)) return;
+      try {
+        const response = await fetch("/students/" + id, { method: "DELETE" });
+        if (!response.ok) throw new Error("Delete failed");
+        loadStudents();
+      } catch (error) {
+        alert("Error: " + error.message);
       }
     }
 
@@ -229,17 +398,6 @@
         formMessage.className = "message fail";
       }
     });
-
-    async function deleteStudent(id, name) {
-      if (!confirm(`Delete ${name}? This cannot be undone.`)) return;
-      try {
-        const response = await fetch("/students/" + id, { method: "DELETE" });
-        if (!response.ok) throw new Error("Delete failed");
-        loadStudents();
-      } catch (error) {
-        alert("Error: " + error.message);
-      }
-    }
 
     searchInput.addEventListener("input", loadStudents);
     departmentFilter.addEventListener("change", loadStudents);
