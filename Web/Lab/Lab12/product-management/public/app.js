@@ -3,8 +3,9 @@ const $ = id => document.getElementById(id);
 const money = n => "Rs " + Number(n).toLocaleString("en-PK");
 
 async function api(path, options = {}) {
+  const token = localStorage.getItem("lab12-token");
   const res = await fetch(path, {
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
     ...options
   });
   const data = await res.json().catch(() => ({}));
@@ -102,3 +103,26 @@ $("productForm").onsubmit = async e => {
 
 ["search", "categoryFilter", "sortBy"].forEach(id => $(id).addEventListener("input", render));
 loadProducts();
+
+function updateLoginBtn() {
+  $("loginBtn").textContent = localStorage.getItem("lab12-token") ? "Logout" : "Login";
+}
+$("loginBtn").onclick = async () => {
+  if (localStorage.getItem("lab12-token")) {
+    localStorage.removeItem("lab12-token");
+    updateLoginBtn();
+    toast("Logged out");
+    return;
+  }
+  const username = prompt("Username (default: admin)");
+  if (!username) return;
+  const password = prompt("Password (default: admin123)");
+  if (!password) return;
+  try {
+    const data = await api("/api/login", { method: "POST", body: JSON.stringify({ username, password }) });
+    localStorage.setItem("lab12-token", data.token);
+    updateLoginBtn();
+    toast("Login successful");
+  } catch (error) { alert(error.message); }
+};
+updateLoginBtn();

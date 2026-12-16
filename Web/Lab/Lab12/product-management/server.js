@@ -1,6 +1,7 @@
 import express from 'express';
 import 'dotenv/config';
 import pool from './db.js';
+import jwt from 'jsonwebtoken';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -25,6 +26,38 @@ app.get('/health/db', async (req, res) => {
     });
   }
 });
+
+
+// --- JWT auth ---
+// Login with ADMIN_USERNAME / ADMIN_PASSWORD from .env (defaults: admin / admin123)
+app.post('/api/login', (req, res) => {
+  const { username, password } = req.body;
+  const adminUser = process.env.ADMIN_USERNAME || 'admin';
+  const adminPass = process.env.ADMIN_PASSWORD || 'admin123';
+  if (username !== adminUser || password !== adminPass) {
+    return res.status(401).json({ message: 'Invalid username or password' });
+  }
+  const token = jwt.sign(
+    { username },
+    process.env.JWT_SECRET || 'dev_secret_change_me',
+    { expiresIn: '1h' }
+  );
+  res.json({ message: 'Login successful', token });
+});
+
+function requireAuth(req, res, next) {
+  const header = req.headers.authorization || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7) : null;
+  if (!token) {
+    return res.status(401).json({ message: 'Login required' });
+  }
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET || 'dev_secret_change_me');
+    next();
+  } catch {
+    return res.status(401).json({ message: 'Invalid or expired token' });
+  }
+}
 
 // GET all products
 app.get('/api/products', async (req, res) => {
@@ -74,7 +107,7 @@ app.get('/api/products/:id', async (req, res) => {
 });
 
 // POST create a new product
-app.post('/api/products', async (req, res) => {
+app.post('/api/products', requireAuth, async (req, res) => {
   try {
     const { name, sku, category, price, stock, description } = req.body;
     if (!name?.trim() || !sku?.trim() || !category?.trim() || price === undefined || stock === undefined) {
@@ -107,7 +140,7 @@ app.post('/api/products', async (req, res) => {
 });
 
 // PUT update a product by id
-app.put('/api/products/:id', async (req, res) => {
+app.put('/api/products/:id', requireAuth, async (req, res) => {
   try {
     const { name, sku, category, price, stock, description } = req.body;
     if (!name?.trim() || !sku?.trim() || !category?.trim() || price === undefined || stock === undefined) {
@@ -146,7 +179,7 @@ app.put('/api/products/:id', async (req, res) => {
 });
 
 // DELETE a product by id
-app.delete('/api/products/:id', async (req, res) => {
+app.delete('/api/products/:id', requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
       'DELETE FROM products WHERE id = $1 RETURNING *',
