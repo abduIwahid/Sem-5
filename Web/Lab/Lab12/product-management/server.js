@@ -72,10 +72,16 @@ app.get('/api/products/:id', async (req, res) => {
 app.post('/api/products', async (req, res) => {
   try {
     const { name, sku, category, price, stock, description } = req.body;
-    if (!name || !sku || !category || price === undefined || stock === undefined) {
+    if (!name?.trim() || !sku?.trim() || !category?.trim() || price === undefined || stock === undefined) {
       return res.status(400).json({
         message: 'name, sku, category, price and stock are required'
       });
+    }
+    if (Number.isNaN(Number(price)) || Number(price) < 0) {
+      return res.status(400).json({ message: 'price must be a number greater than or equal to 0' });
+    }
+    if (!Number.isInteger(Number(stock)) || Number(stock) < 0) {
+      return res.status(400).json({ message: 'stock must be a whole number greater than or equal to 0' });
     }
     const result = await pool.query(
       `INSERT INTO products (name, sku, category, price, stock, description)
@@ -99,10 +105,16 @@ app.post('/api/products', async (req, res) => {
 app.put('/api/products/:id', async (req, res) => {
   try {
     const { name, sku, category, price, stock, description } = req.body;
-    if (!name || !sku || !category || price === undefined || stock === undefined) {
+    if (!name?.trim() || !sku?.trim() || !category?.trim() || price === undefined || stock === undefined) {
       return res.status(400).json({
         message: 'name, sku, category, price and stock are required'
       });
+    }
+    if (Number.isNaN(Number(price)) || Number(price) < 0) {
+      return res.status(400).json({ message: 'price must be a number greater than or equal to 0' });
+    }
+    if (!Number.isInteger(Number(stock)) || Number(stock) < 0) {
+      return res.status(400).json({ message: 'stock must be a whole number greater than or equal to 0' });
     }
     const result = await pool.query(
       `UPDATE products
