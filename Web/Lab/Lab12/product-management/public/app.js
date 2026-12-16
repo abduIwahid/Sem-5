@@ -44,7 +44,7 @@ function render() {
   rows.sort((a, b) => sort === "price-low" ? a.price - b.price : sort === "price-high" ? b.price - a.price : sort === "stock-low" ? a.stock - b.stock : a.name.localeCompare(b.name));
   $("productRows").innerHTML = rows.map(p => {
     const [s, c] = status(p);
-    return `<tr><td><div class="product-name">${p.name}</div><div class="muted">${p.sku} · ${p.description || ""}</div></td><td>${p.category}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><span class="badge ${c}">${s}</span></td><td>${localStorage.getItem("lab12-token") ? `<div class="actions"><button class="btn small" onclick="editProduct(${p.id})">Edit</button><button class="btn small danger" onclick="deleteProduct(${p.id})">Delete</button></div>` : '<span class="muted">Login to manage</span>'}</td></tr>`;
+    return `<tr><td><div class="product-cell"><div class="avatar">${(p.name || "?").trim().charAt(0).toUpperCase()}</div><div><div class="product-name">${p.name}</div><div class="muted">${p.sku || ""} · ${p.description || ""}</div></div></div></td><td>${p.category}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><span class="badge ${c}">${s}</span></td><td>${localStorage.getItem("lab12-token") ? `<div class="actions"><button class="btn small" onclick="editProduct(${p.id})">Edit</button><button class="btn small danger" onclick="deleteProduct(${p.id})">Delete</button></div>` : '<span class="muted">Login to manage</span>'}</td></tr>`;
   }).join("");
   $("emptyState").hidden = rows.length > 0;
   if (rows.length === 0 && products.length > 0) $("emptyState").textContent = "No products match your search.";
