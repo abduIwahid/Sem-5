@@ -3,46 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Product Management System</title>
+<title>Product Store — Web Lab 12</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar">
-  <div>
-    <p class="eyebrow">Web Technologies Lab 12</p>
-    <h1>Product Management</h1>
+
+<header class="site-header">
+  <a class="brand" href="#top">Product<span>Store</span></a>
+  <nav class="main-nav">
+    <a href="#top">Home</a>
+    <a href="#products">Products</a>
+    <a href="#manage" id="manageLink" hidden>Manage</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn ghost" id="loginBtn">Login</button>
+    <button class="btn accent" id="cartBtn">Cart <span class="cart-count" id="cartCount">0</span></button>
   </div>
-  <div style="display:flex;gap:10px"><button class="btn" id="loginBtn">Login</button><button class="btn primary" id="openAdd">+ Add Product</button></div>
 </header>
 
-<main>
-  <section class="stats" aria-label="Product summary">
-    <article><span>Total Products</span><strong id="statTotal">0</strong></article>
-    <article><span>Total Stock</span><strong id="statStock">0</strong></article>
-    <article><span>Inventory Value</span><strong id="statValue">Rs 0</strong></article>
-    <article><span>Low Stock</span><strong id="statLow">0</strong></article>
+<main id="top">
+  <!-- Step 1: Welcome -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Web Technologies Lab 12</p>
+      <h1>Find it. Add it.<br>Check out in minutes.</h1>
+      <p class="hero-sub">Browse the catalogue, add products to your cart, and place your order — one clear path, no confusion.</p>
+      <div class="hero-cta">
+        <a class="btn accent big" href="#products">Browse Products</a>
+        <button class="btn ghost big" id="heroCartBtn">View Cart</button>
+      </div>
+      <ol class="flow-steps">
+        <li><strong>1</strong> Browse</li>
+        <li><strong>2</strong> Add to Cart</li>
+        <li><strong>3</strong> Checkout</li>
+        <li><strong>4</strong> Done</li>
+      </ol>
+    </div>
+    <div class="hero-panel" aria-label="Store summary">
+      <article><span>Products</span><strong id="statTotal">0</strong></article>
+      <article><span>In Stock</span><strong id="statStock">0</strong></article>
+      <article><span>Categories</span><strong id="statCats">0</strong></article>
+      <article><span>Cart Items</span><strong id="statCart">0</strong></article>
+    </div>
   </section>
 
-  <section class="toolbar">
-    <input type="search" id="search" placeholder="Search by name, category or SKU..." aria-label="Search products">
-    <select id="categoryFilter" aria-label="Filter by category"><option value="">All Categories</option></select>
-    <select id="sortBy" aria-label="Sort products">
-      <option value="name">Sort: Name</option>
-      <option value="price-low">Price: Low to High</option>
-      <option value="price-high">Price: High to Low</option>
-      <option value="stock-low">Stock: Low First</option>
-    </select>
+  <!-- Step 2: Browse -->
+  <section id="products" class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow dark">Step 1–2 · Browse &amp; Add</p>
+        <h2>Products</h2>
+      </div>
+      <button class="btn primary" id="openAdd" hidden>+ Add Product</button>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search by name, category or SKU..." aria-label="Search products">
+      <select id="categoryFilter" aria-label="Filter by category"><option value="">All Categories</option></select>
+      <select id="sortBy" aria-label="Sort products">
+        <option value="name">Sort: Name</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="stock-low">Stock: Low First</option>
+      </select>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+    <p class="empty" id="emptyState" hidden>No products found.</p>
   </section>
 
-  <section class="table-wrap">
-    <table>
-      <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
-      <tbody id="productRows"></tbody>
-    </table>
-    <p class="empty" id="emptyState" hidden>No products found. Add a product or change the search.</p>
+  <!-- Admin only -->
+  <section id="manage" class="section" hidden>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow dark">Admin Only</p>
+        <h2>Manage Products</h2>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="productRows"></tbody>
+      </table>
+    </div>
   </section>
 </main>
 
+<footer class="site-footer">
+  <p>ProductStore · Web Technologies Lab 12 · REST API + JWT + PostgreSQL</p>
+</footer>
+
+<!-- Step 3: Cart drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <h2>Your Cart</h2>
+    <button class="icon-btn" id="closeCart" aria-label="Close cart">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <p class="empty" id="cartEmpty">Your cart is empty. Add a product to get started.</p>
+  <div class="cart-foot" id="cartFoot" hidden>
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">Rs 0</strong></div>
+    <button class="btn accent big full" id="checkoutBtn">Proceed to Checkout</button>
+    <button class="btn ghost full" id="continueBtn">Continue Shopping</button>
+  </div>
+</aside>
+
+<!-- Step 4: Checkout -->
+<dialog id="checkoutDialog">
+  <form id="checkoutForm" method="dialog">
+    <div class="dialog-head"><h2>Checkout</h2><button type="button" class="icon-btn" id="closeCheckout" aria-label="Close">×</button></div>
+    <div id="checkoutSummary" class="checkout-summary"></div>
+    <label>Full Name<input id="buyerName" required placeholder="Your name"></label>
+    <label>Phone<input id="buyerPhone" required placeholder="03xx-xxxxxxx"></label>
+    <label>Delivery Address<textarea id="buyerAddress" rows="2" required placeholder="House, street, city"></textarea></label>
+    <label>Payment Method
+      <select id="buyerPayment">
+        <option>Cash on Delivery</option>
+        <option>Card</option>
+        <option>Bank Transfer</option>
+      </select>
+    </label>
+    <button class="btn accent big full" type="submit">Place Order</button>
+  </form>
+</dialog>
+
+<!-- Step 5: Confirmation -->
+<dialog id="successDialog">
+  <div class="success-box">
+    <div class="success-mark">✓</div>
+    <h2>Order Placed</h2>
+    <p id="successText"></p>
+    <button class="btn primary big full" id="successClose">Continue Shopping</button>
+  </div>
+</dialog>
+
+<!-- Admin: add/edit product -->
 <dialog id="productDialog">
   <form id="productForm" method="dialog">
     <div class="dialog-head"><h2 id="dialogTitle">Add Product</h2><button type="button" class="icon-btn" id="closeDialog" aria-label="Close">×</button></div>
