@@ -1,13 +1,31 @@
-# Web Lab 12 — Product Management Frontend
+# Web Lab 12 — Product Management (REST API + Frontend)
 
-Open `public/index.html` in a browser, or run a local server from this folder:
+Express + PostgreSQL REST API with a product-management frontend served
+by the same server.
+
+## Run
+
+1. Create the table and sample data: run `schema.sql` in PostgreSQL.
+2. Copy `.env.example` to `.env` and fill in your database details.
+3. Install and start:
 
 ```bash
-npx serve public
+npm install
+npm start
 ```
 
-Features: product list, search, category filter, sorting, inventory summary,
-add/edit/delete products, stock status badges, duplicate-SKU check, and
-localStorage persistence. Seed products are included so the page is not empty
-on first run. To connect a backend later, replace the localStorage functions
-in `public/app.js` with `fetch()` calls to the product API.
+4. Open http://localhost:3000 — the frontend loads products from the API.
+   API check: http://localhost:3000/api/products
+
+## API
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/api/products` | List all products |
+| GET | `/api/products/:id` | Get one product |
+| POST | `/api/products` | Create a product |
+| PUT | `/api/products/:id` | Update a product |
+| DELETE | `/api/products/:id` | Delete a product |
+| GET | `/health/db` | Database connection check |
+
+Product fields: `name`, `sku`, `category`, `price`, `stock`, `description`.
