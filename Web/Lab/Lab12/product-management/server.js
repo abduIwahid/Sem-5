@@ -29,8 +29,13 @@ app.get('/health/db', async (req, res) => {
 // GET all products
 app.get('/api/products', async (req, res) => {
   try {
+    const { search = '', category = '' } = req.query;
     const result = await pool.query(
-      'SELECT * FROM products ORDER BY id'
+      `SELECT * FROM products
+       WHERE ($1 = '' OR name ILIKE '%' || $1 || '%' OR sku ILIKE '%' || $1 || '%')
+         AND ($2 = '' OR category = $2)
+       ORDER BY id`,
+      [search, category]
     );
     res.status(200).json({
       message: 'Products retrieved successfully',
