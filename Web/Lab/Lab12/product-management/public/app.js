@@ -44,7 +44,7 @@ function render() {
   rows.sort((a, b) => sort === "price-low" ? a.price - b.price : sort === "price-high" ? b.price - a.price : sort === "stock-low" ? a.stock - b.stock : a.name.localeCompare(b.name));
   $("productRows").innerHTML = rows.map(p => {
     const [s, c] = status(p);
-    return `<tr><td><div class="product-name">${p.name}</div><div class="muted">${p.sku} · ${p.description || ""}</div></td><td>${p.category}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><span class="badge ${c}">${s}</span></td><td><div class="actions"><button class="btn small" onclick="editProduct(${p.id})">Edit</button><button class="btn small danger" onclick="deleteProduct(${p.id})">Delete</button></div></td></tr>`;
+    return `<tr><td><div class="product-name">${p.name}</div><div class="muted">${p.sku} · ${p.description || ""}</div></td><td>${p.category}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><span class="badge ${c}">${s}</span></td><td>${localStorage.getItem("lab12-token") ? `<div class="actions"><button class="btn small" onclick="editProduct(${p.id})">Edit</button><button class="btn small danger" onclick="deleteProduct(${p.id})">Delete</button></div>` : '<span class="muted">Login to manage</span>'}</td></tr>`;
   }).join("");
   $("emptyState").hidden = rows.length > 0;
   if (rows.length === 0 && products.length > 0) $("emptyState").textContent = "No products match your search.";
@@ -105,7 +105,10 @@ $("productForm").onsubmit = async e => {
 loadProducts();
 
 function updateLoginBtn() {
-  $("loginBtn").textContent = localStorage.getItem("lab12-token") ? "Logout" : "Login";
+  const loggedIn = !!localStorage.getItem("lab12-token");
+  $("loginBtn").textContent = loggedIn ? "Logout" : "Login";
+  $("openAdd").style.display = loggedIn ? "" : "none";
+  render();
 }
 $("loginBtn").onclick = async () => {
   if (localStorage.getItem("lab12-token")) {
