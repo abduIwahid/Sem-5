@@ -13,11 +13,14 @@ async function api(path, options = {}) {
 }
 
 async function loadProducts() {
+  $("emptyState").hidden = false;
+  $("emptyState").textContent = "Loading products...";
   try {
     const data = await api("/api/products");
     products = data.products.map(p => ({ ...p, price: Number(p.price), stock: Number(p.stock) }));
   } catch (error) {
     products = [];
+    $("emptyState").textContent = "Could not load products. Check that the server and database are running, then refresh.";
     toast("Could not load products. Is the database running?");
     console.error(error);
   }
@@ -43,6 +46,8 @@ function render() {
     return `<tr><td><div class="product-name">${p.name}</div><div class="muted">${p.sku} · ${p.description || ""}</div></td><td>${p.category}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><span class="badge ${c}">${s}</span></td><td><div class="actions"><button class="btn small" onclick="editProduct(${p.id})">Edit</button><button class="btn small danger" onclick="deleteProduct(${p.id})">Delete</button></div></td></tr>`;
   }).join("");
   $("emptyState").hidden = rows.length > 0;
+  if (rows.length === 0 && products.length > 0) $("emptyState").textContent = "No products match your search.";
+  else if (rows.length === 0) $("emptyState").textContent = "No products yet. Click Add Product to create one.";
   $("statTotal").textContent = products.length;
   $("statStock").textContent = products.reduce((s, p) => s + p.stock, 0);
   $("statValue").textContent = money(products.reduce((s, p) => s + p.price * p.stock, 0));
