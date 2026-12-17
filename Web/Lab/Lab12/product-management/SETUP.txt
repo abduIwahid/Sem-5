@@ -1,0 +1,20 @@
+Web Lab 12 - Product Management API setup
+
+1. PostgreSQL mein apni database select kar ke schema.sql chala do.
+   Is se products table ban jaye ga aur 5 sample products bhi aa jayen ge.
+   Agar table pehle se bana hua hai to ye dobara chalana safe hai.
+
+2. .env.example ko copy kar ke .env naam do, aur us mein sirf
+   DB_PASSWORD aur DB_NAME apni values se badal do.
+   Agar tumhari .env pehle se bani hui hai aur us mein PG* wale naam
+   hain (PGHOST, PGUSER waghera), db.js wo bhi parh leta hai.
+
+3. Terminal mein:
+   npm install
+   node server.js
+
+4. Browser mein check karo:
+   http://localhost:3000/health/db   -> Database connected successfully
+   http://localhost:3000/api/products -> 5 products ki list
+
+Note: frontend abhi localStorage pe hai, API se connected nahi.

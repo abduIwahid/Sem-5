@@ -1,3 +1,5 @@
+// Input validation middleware (Lab 12, Activity 7)
+// Runs before the POST and PUT controllers.
 const validateProduct = (req, res, next) => {
   const { name, price, category, stock } = req.body;
 

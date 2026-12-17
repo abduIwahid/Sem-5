@@ -41,3 +41,28 @@ require a valid token.
 Product fields: `name`, `sku`, `category`, `price`, `stock`, `description`.
 Validation: required fields, price >= 0, stock a whole number >= 0 (400 on
 invalid input, 404 when a product does not exist, 401 without a token).
+
+
+## Project structure (Lab 12 manual)
+
+```
+product-management/
+├── controllers/
+│   └── productController.js
+├── middleware/
+│   ├── validateProduct.js
+│   └── requireAuth.js
+├── routes/
+│   └── productRoutes.js
+├── public/            (Daraz/Amazon-style frontend)
+├── .env.example
+├── .gitignore
+├── db.js
+├── schema.sql
+├── seed-products.sql
+├── package.json
+└── server.js
+```
+
+Validation (Activity 7): empty name/category, non-positive price, or
+negative/non-integer stock returns HTTP 400 before the controller runs.

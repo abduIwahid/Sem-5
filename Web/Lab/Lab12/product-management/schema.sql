@@ -5,8 +5,11 @@ CREATE TABLE IF NOT EXISTS products (
   category VARCHAR(100) NOT NULL,
   price NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
   stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
-  description TEXT DEFAULT ''
+  description TEXT DEFAULT '',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+ALTER TABLE products ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
 
 INSERT INTO products (name, sku, category, price, stock, description) VALUES
   ('Wireless Mouse', 'PRD-001', 'Electronics', 2499, 42, '2.4GHz wireless mouse'),
