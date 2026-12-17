@@ -27,30 +27,33 @@ app.get('/health/db', async (req, res) => {
   }
 });
 
-
 // --- JWT auth ---
-// Login with ADMIN_USERNAME / ADMIN_PASSWORD from .env (defaults: admin / admin123)
 app.post('/api/login', (req, res) => {
   const { username, password } = req.body;
   const adminUser = process.env.ADMIN_USERNAME || 'admin';
   const adminPass = process.env.ADMIN_PASSWORD || 'admin123';
+
   if (username !== adminUser || password !== adminPass) {
     return res.status(401).json({ message: 'Invalid username or password' });
   }
+
   const token = jwt.sign(
     { username },
     process.env.JWT_SECRET || 'dev_secret_change_me',
     { expiresIn: '1h' }
   );
+
   res.json({ message: 'Login successful', token });
 });
 
 function requireAuth(req, res, next) {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
+
   if (!token) {
     return res.status(401).json({ message: 'Login required' });
   }
+
   try {
     req.user = jwt.verify(token, process.env.JWT_SECRET || 'dev_secret_change_me');
     next();
@@ -63,6 +66,7 @@ function requireAuth(req, res, next) {
 app.get('/api/products', async (req, res) => {
   try {
     const { search = '', category = '' } = req.query;
+
     const result = await pool.query(
       `SELECT * FROM products
        WHERE ($1 = '' OR name ILIKE '%' || $1 || '%' OR sku ILIKE '%' || $1 || '%')
@@ -70,6 +74,7 @@ app.get('/api/products', async (req, res) => {
        ORDER BY id`,
       [search, category]
     );
+
     res.status(200).json({
       message: 'Products retrieved successfully',
       products: result.rows
@@ -89,11 +94,13 @@ app.get('/api/products/:id', async (req, res) => {
       'SELECT * FROM products WHERE id = $1',
       [req.params.id]
     );
+
     if (result.rows.length === 0) {
       return res.status(404).json({
         message: 'Product not found'
       });
     }
+
     res.status(200).json({
       message: 'Product retrieved successfully',
       product: result.rows[0]
@@ -110,23 +117,32 @@ app.get('/api/products/:id', async (req, res) => {
 app.post('/api/products', requireAuth, async (req, res) => {
   try {
     const { name, sku, category, price, stock, description } = req.body;
+
     if (!name?.trim() || !sku?.trim() || !category?.trim() || price === undefined || stock === undefined) {
       return res.status(400).json({
         message: 'name, sku, category, price and stock are required'
       });
     }
+
     if (Number.isNaN(Number(price)) || Number(price) < 0) {
-      return res.status(400).json({ message: 'price must be a number greater than or equal to 0' });
+      return res.status(400).json({
+        message: 'price must be a number greater than or equal to 0'
+      });
     }
+
     if (!Number.isInteger(Number(stock)) || Number(stock) < 0) {
-      return res.status(400).json({ message: 'stock must be a whole number greater than or equal to 0' });
+      return res.status(400).json({
+        message: 'stock must be a whole number greater than or equal to 0'
+      });
     }
+
     const result = await pool.query(
       `INSERT INTO products (name, sku, category, price, stock, description)
        VALUES ($1, $2, $3, $4, $5, $6)
        RETURNING *`,
       [name, sku, category, price, stock, description || '']
     );
+
     res.status(201).json({
       message: 'Product created successfully',
       product: result.rows[0]
@@ -143,17 +159,25 @@ app.post('/api/products', requireAuth, async (req, res) => {
 app.put('/api/products/:id', requireAuth, async (req, res) => {
   try {
     const { name, sku, category, price, stock, description } = req.body;
+
     if (!name?.trim() || !sku?.trim() || !category?.trim() || price === undefined || stock === undefined) {
       return res.status(400).json({
         message: 'name, sku, category, price and stock are required'
       });
     }
+
     if (Number.isNaN(Number(price)) || Number(price) < 0) {
-      return res.status(400).json({ message: 'price must be a number greater than or equal to 0' });
+      return res.status(400).json({
+        message: 'price must be a number greater than or equal to 0'
+      });
     }
+
     if (!Number.isInteger(Number(stock)) || Number(stock) < 0) {
-      return res.status(400).json({ message: 'stock must be a whole number greater than or equal to 0' });
+      return res.status(400).json({
+        message: 'stock must be a whole number greater than or equal to 0'
+      });
     }
+
     const result = await pool.query(
       `UPDATE products
        SET name = $1, sku = $2, category = $3, price = $4, stock = $5, description = $6
@@ -161,11 +185,13 @@ app.put('/api/products/:id', requireAuth, async (req, res) => {
        RETURNING *`,
       [name, sku, category, price, stock, description || '', req.params.id]
     );
+
     if (result.rows.length === 0) {
       return res.status(404).json({
         message: 'Product not found'
       });
     }
+
     res.status(200).json({
       message: 'Product updated successfully',
       product: result.rows[0]
@@ -185,11 +211,13 @@ app.delete('/api/products/:id', requireAuth, async (req, res) => {
       'DELETE FROM products WHERE id = $1 RETURNING *',
       [req.params.id]
     );
+
     if (result.rows.length === 0) {
       return res.status(404).json({
         message: 'Product not found'
       });
     }
+
     res.status(200).json({
       message: 'Product deleted successfully',
       product: result.rows[0]
