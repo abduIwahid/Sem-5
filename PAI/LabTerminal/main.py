@@ -247,8 +247,18 @@ def interpret_results(dataframe, highest_category):
     print("\n========== TASK 5: INTERPRETATION OF RESULTS ==========")
 
     total_vehicles = int(dataframe["Total_Vehicles"].sum())
-    highest_observation = int(dataframe["Total_Vehicles"].idxmax())
-    lowest_observation = int(dataframe["Total_Vehicles"].idxmin())
+    highest_row = dataframe["Total_Vehicles"].idxmax()
+    lowest_row = dataframe["Total_Vehicles"].idxmin()
+    # Report the frame number when the dataset has one, else the row index.
+    frame_column = next(
+        (c for c in dataframe.columns if "frame" in c.lower()), None
+    )
+    if frame_column:
+        highest_observation = int(dataframe.loc[highest_row, frame_column])
+        lowest_observation = int(dataframe.loc[lowest_row, frame_column])
+    else:
+        highest_observation = int(highest_row)
+        lowest_observation = int(lowest_row)
     highest_value = int(dataframe["Total_Vehicles"].max())
     lowest_value = int(dataframe["Total_Vehicles"].min())
     average_traffic = dataframe["Total_Vehicles"].mean()
