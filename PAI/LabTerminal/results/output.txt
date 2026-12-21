@@ -1,0 +1,103 @@
+
+========== TASK 1: VIDEO PROCESSING (OpenCV) ==========
+Video opened successfully.
+Video width       : 960 pixels
+Video height      : 540 pixels
+Frames per second : 30.00 FPS
+Total frames      : 252
+Video duration    : 8.40 seconds
+Extracted frame number: 150 (approx. 5 seconds)
+(No display available, 'Extracted Frame (5 seconds)' was saved instead.)
+(No display available, 'Grayscale Resized Frame (640x480)' was saved instead.)
+(No display available, 'Gaussian Blurred Frame (5x5)' was saved instead.)
+Saved: results/extracted_frame.jpg
+Saved: results/grayscale_resized.jpg
+Saved: results/gaussian_blurred.jpg
+
+========== TASK 2: NUMERICAL ANALYSIS (NumPy) ==========
+Vehicle count columns: ['Car', 'Motorcycle', 'Bus', 'Truck']
+NumPy array shape (rows, categories): (252, 4)
+
+Total vehicles in each record:
+[29 27 27 26 27 25 26 27 26 27 26 26 26 27 29 28 27 25 27 27 28 30 29 29
+ 30 30 30 27 26 26 27 25 23 25 22 24 22 25 24 21 22 22 22 23 24 24 25 23
+ 22 24 24 24 24 24 23 23 21 21 20 19 18 19 20 20 19 18 20 20 21 23 24 25
+ 24 24 25 24 25 24 22 20 24 24 23 23 24 25 24 23 24 26 25 24 26 25 25 23
+ 25 20 24 24 23 22 22 22 23 22 22 22 22 22 23 22 23 24 25 24 22 23 23 23
+ 24 23 23 22 22 21 21 21 21 22 23 23 23 22 24 24 24 23 22 21 21 21 19 21
+ 21 23 22 23 24 24 24 24 23 23 23 23 24 24 24 23 24 23 21 22 22 20 20 21
+ 21 20 20 21 20 19 19 19 21 21 21 18 18 19 20 20 19 18 19 19 18 18 19 16
+ 19 20 20 18 19 18 16 15 16 16 16 16 17 17 18 21 22 20 20 20 19 19 19 19
+ 19 19 19 19 19 18 18 18 17 17 17 18 17 18 18 18 18 19 17 18 18 18 19 19
+ 19 19 19 18 19 20 20 20 20 19 16 16]
+
+Average vehicle count per category:
+  Car: 20.08
+  Motorcycle: 0.40
+  Bus: 0.75
+  Truck: 0.67
+
+Maximum vehicle count in the data: 26
+Minimum vehicle count in the data: 0
+Category with the highest average count: Car
+
+========== TASK 3: DATA ANALYSIS (Pandas) ==========
+
+First five records:
+   frame  Car  Motorcycle  Bus  Truck
+0      1   26           2    0      1
+1      2   25           1    0      1
+2      3   25           1    0      1
+3      4   24           1    0      1
+4      5   25           1    0      1
+
+Total rows   : 252
+Total columns: 5
+
+Column names and data types:
+frame         int64
+Car           int64
+Motorcycle    int64
+Bus           int64
+Truck         int64
+dtype: object
+
+Descriptive statistics:
+            frame         Car  Motorcycle         Bus       Truck
+count  252.000000  252.000000  252.000000  252.000000  252.000000
+mean   126.500000   20.083333    0.400794    0.753968    0.670635
+std     72.890329    2.730417    0.607128    0.552957    0.745939
+min      1.000000   14.000000    0.000000    0.000000    0.000000
+25%     63.750000   18.000000    0.000000    0.000000    0.000000
+50%    126.500000   20.000000    0.000000    1.000000    1.000000
+75%    189.250000   22.000000    1.000000    1.000000    1.000000
+max    252.000000   26.000000    2.000000    2.000000    3.000000
+
+Updated DataFrame with Total_Vehicles column:
+   frame  Car  Motorcycle  Bus  Truck  Total_Vehicles
+0      1   26           2    0      1              29
+1      2   25           1    0      1              27
+2      3   25           1    0      1              27
+3      4   24           1    0      1              26
+4      5   25           1    0      1              27
+5      6   24           1    0      0              25
+6      7   25           1    0      0              26
+7      8   25           1    0      1              27
+8      9   24           1    0      1              26
+9     10   25           1    0      1              27
+
+Saved: /tmp/pai-real/results/traffic_analysis.csv
+
+========== TASK 4: VISUALIZATION (Matplotlib) ==========
+Saved: /tmp/pai-real/results/bar_chart_vehicle_categories.png
+Saved: /tmp/pai-real/results/line_graph_traffic_volume.png
+
+========== TASK 5: INTERPRETATION OF RESULTS ==========
+1. Vehicle category with the highest average count: Car
+2. Total number of vehicles in the dataset: 5521
+3. Highest traffic at observation 22 (30 vehicles).
+4. Lowest traffic at observation 200 (15 vehicles).
+5. The line graph shows how total traffic changes from one observation to the next. Here traffic volume generally decreases over the observations, with an average of 21.91 vehicles per observation. Peaks show busy periods and dips show quiet periods.
+6. A traffic management department can use this analysis to find peak hours, identify the most common vehicle types, plan signal timings and road capacity, deploy traffic staff where congestion is highest, and make data-based decisions instead of guessing.
+
+All tasks completed. Outputs are in the results/ folder.

@@ -86,3 +86,15 @@ visualizes it with Matplotlib, and prints an interpretation.
   prints an error instead of crashing.
 - Question 2 (20 marks): demonstrate the lab project — be ready to run it,
   explain the design choices, inputs/outputs, and performance/results.
+
+## Actual results on the given files (verified run, 21 Dec 2026)
+- Video: 960x540, 30 FPS, 252 frames, 8.40 seconds. Frame at 5s = frame 150.
+- CSV: 252 rows (one per video frame), columns frame, Car, Motorcycle, Bus, Truck.
+- Totals across all frames: Car 5061, Bus 190, Truck 169, Motorcycle 101.
+  Grand total 5521. Note: the same vehicle appears in many frames, so this
+  is a sum of per-frame counts, not 5521 different vehicles.
+- Average per frame: Car 20.08, Bus 0.75, Truck 0.67, Motorcycle 0.40.
+- Highest average category: Car. Max single count 26 (Car), min 0.
+- Busiest frame: 22 (30 vehicles). Quietest frame: 200 (15 vehicles).
+- Average traffic 21.91 vehicles/frame; traffic decreases over the video
+  (early frames ~27-30, late frames ~16-19), so congestion eases with time.

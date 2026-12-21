@@ -34,3 +34,9 @@ program works whatever the exact category names are (cars, trucks, buses,
 motorcycles, ...).
 
 See `VIVA.md` for the explanation of every part.
+
+## Verified results (given video + CSV)
+960x540, 30 FPS, 252 frames, 8.40s; CSV 252 rows. Car dominates
+(avg 20.08/frame, total 5061 of 5521). Busiest frame 22 (30 vehicles),
+quietest frame 200 (15). Traffic decreases over the video.
+Full detail in `RESULTS.md`, terminal output in `results/output.txt`.
