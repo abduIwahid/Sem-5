@@ -2,6 +2,7 @@ import { Routes, Route, Link } from "react-router-dom";
 import Products from "./Products";
 import ProductDetails from "./ProductDetails";
 import AddProduct from "./AddProduct";
+import XSSDemo from './XSSDemo';
 
 function Home() {
   return (
@@ -27,6 +28,7 @@ function App() {
         <Route path="/add-product" element={<AddProduct />} />
         <Route path="*" element={<h2>404 - Page Not Found</h2>} />
       </Routes>
+      <XSSDemo />
     </div>
   );
 }
