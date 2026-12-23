@@ -43,7 +43,7 @@ app.post('/api/login', (req, res) => {
   const adminPass = process.env.ADMIN_PASSWORD || 'admin123';
 
   if (username !== adminUser || password !== adminPass) {
-    return res.status(401).json({ message: 'Invalid username or password' });
+    return res.status(401).json({ message: 'Invalid username@ or password' });
   }
 
   const token = jwt.sign(

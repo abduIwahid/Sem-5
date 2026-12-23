@@ -1,19 +1,5 @@
-"""
-Programming for AI (AIC270) - Lab Terminal
-Traffic Analysis using OpenCV, NumPy, Pandas and Matplotlib.
-
-Place these two files beside main.py (or in the folder you run it from):
-    traffic_video.mp4
-    frame_detection_statistics.csv
-
-Run:
-    python main.py
-
-All outputs are saved in the results/ folder.
-"""
 
 import os
-
 import cv2
 import matplotlib
 import numpy as np
