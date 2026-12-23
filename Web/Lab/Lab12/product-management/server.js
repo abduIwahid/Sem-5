@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import 'dotenv/config';
 import pool from './db.js';
 import jwt from 'jsonwebtoken';
@@ -11,6 +12,9 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
+// CORS: allow the Lab 13/14 React app (Vite, http://localhost:5173)
+// to call this API from the browser. Must run before the routes.
+app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 

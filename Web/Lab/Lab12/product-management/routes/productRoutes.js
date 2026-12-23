@@ -13,7 +13,9 @@ const router = express.Router();
 
 router.get('/', getAllProducts);
 router.get('/:id', getProductById);
-router.post('/', requireAuth, validateProduct, createProduct);
+// POST is open for the Lab 13/14 React Add Product form (no JWT);
+// PUT and DELETE below stay protected by requireAuth.
+router.post('/', validateProduct, createProduct);
 router.put('/:id', requireAuth, validateProduct, updateProduct);
 router.delete('/:id', requireAuth, deleteProduct);
 
