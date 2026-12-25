@@ -1,6 +1,6 @@
 // Q5: BookCard receives book information through props and
 // displays cover, title, author, price and category.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
@@ -14,16 +14,17 @@ export function stockInfo(stock) {
 
 export function BookCover({ book, className = '' }) {
   const [failed, setFailed] = useState(false);
+  useEffect(() => { setFailed(false); }, [book.coverImage]);
   if (book.coverImage && !failed) {
     return (
       <img src={book.coverImage} alt={`Cover of ${book.title}`}
-        className={`object-cover book-shadow ${className}`}
+        className={`book-cover-img object-cover book-shadow ${className}`}
         onError={() => setFailed(true)} loading="lazy" />
     );
   }
   const colour = spineColours[(book.id || book.title.length) % spineColours.length];
   return (
-    <div className={`book-shadow flex flex-col justify-between p-4 text-[#f7f1e5] ${className}`}
+    <div className={`book-cover-fallback book-shadow flex flex-col justify-between p-4 text-[#f7f1e5] ${className}`}
       style={{ backgroundColor: colour, borderLeft: '6px solid rgba(0,0,0,.35)' }}>
       <p className="text-[11px] uppercase tracking-[.2em] opacity-80">{book.category}</p>
       <div>
@@ -36,10 +37,16 @@ export function BookCover({ book, className = '' }) {
 
 export default function BookCard({ book, large = false }) {
   const { addToCart } = useCart();
+  const [added, setAdded] = useState(false);
+  function handleAdd() {
+    addToCart(book);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1400);
+  }
   const stock = stockInfo(book.stock);
   return (
-    <article className="group flex gap-4 border-b border-[#ddd0b8] py-5">
-      <Link to={`/books/${book.id}`} className="shrink-0">
+    <article className="book-card reveal group flex gap-4 border-b border-[#ddd0b8] py-5">
+      <Link to={`/books/${book.id}`} className="book-cover-wrap shrink-0">
         <BookCover book={book} className={`${large ? 'h-52 w-36' : 'h-40 w-28'} transition group-hover:-translate-y-1`} />
       </Link>
       <div className="flex min-w-0 flex-1 flex-col">
@@ -53,11 +60,11 @@ export default function BookCard({ book, large = false }) {
           <p className="serif text-lg font-bold">Rs. {Number(book.price).toLocaleString()}</p>
           <p className={`text-xs font-semibold ${stock.className}`}>{stock.label}</p>
           <button
-            onClick={() => addToCart(book)}
+            onClick={handleAdd}
             disabled={book.stock <= 0}
             className="mt-2 bg-pine px-4 py-2 text-sm font-semibold text-paper transition hover:bg-ink disabled:cursor-not-allowed disabled:bg-[#b9a894]"
           >
-            Add to Cart
+            {added ? 'Added to cart \u2713' : 'Add to Cart'}
           </button>
         </div>
       </div>

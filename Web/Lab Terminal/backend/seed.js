@@ -43,7 +43,10 @@ async function seed() {
   const savedBooks = {};
   for (const b of books) {
     const [row] = await Book.findOrCreate({ where: { title: b.title }, defaults: b });
-    if (!row.coverImage || !row.description) {
+    // Always refresh the original cover/description for seeded titles,
+    // so rows added earlier (e.g. via Thunder Client without a cover)
+    // get their real cover on backend start. Price/stock are left alone.
+    if (row.coverImage !== b.coverImage || row.description !== b.description || row.featured !== b.featured) {
       await row.update({ coverImage: b.coverImage, description: b.description, featured: b.featured });
     }
     savedBooks[b.title] = row;

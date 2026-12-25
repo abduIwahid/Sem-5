@@ -72,6 +72,24 @@ FROM (VALUES
 ) AS v(title, author, category, price, stock, cover, descr, featured)
 WHERE NOT EXISTS (SELECT 1 FROM books b WHERE b.title = v.title);
 
+-- Correct covers on rows that already existed (added manually earlier):
+UPDATE books b
+SET "coverImage" = v.cover, description = v.descr, featured = v.featured
+FROM (VALUES
+  ('Game of Thrones', 'https://covers.openlibrary.org/b/isbn/9780553593716-L.jpg', 'Kings, queens, knights and dragons fight for the Iron Throne of Westeros.', TRUE),
+  ('Harry Potter and the Philosopher''s Stone', 'https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg', 'A young boy discovers he is a wizard and starts his first year at Hogwarts.', TRUE),
+  ('The Lord of the Rings', 'https://covers.openlibrary.org/b/isbn/9780544003415-L.jpg', 'Frodo and the Fellowship journey to destroy the One Ring.', TRUE),
+  ('The Hobbit', 'https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg', 'Bilbo Baggins joins dwarves and Gandalf on a quest for treasure.', FALSE),
+  ('Atomic Habits', 'https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg', 'Tiny changes, remarkable results: build good habits and break bad ones.', TRUE),
+  ('JavaScript: The Good Parts', 'https://covers.openlibrary.org/b/isbn/9780596517748-L.jpg', 'The elegant, useful core of JavaScript explained clearly.', FALSE),
+  ('Clean Code', 'https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg', 'A handbook of agile software craftsmanship and readable code.', TRUE),
+  ('Database System Concepts', 'https://covers.openlibrary.org/b/isbn/9780073523323-L.jpg', 'Relational databases, SQL, transactions and database design.', FALSE),
+  ('Introduction to Algorithms', 'https://covers.openlibrary.org/b/isbn/9780262033848-L.jpg', 'The classic reference for algorithms and data structures.', FALSE),
+  ('The Pragmatic Programmer', 'https://covers.openlibrary.org/b/isbn/9780135957059-L.jpg', 'Practical advice for programmers, from journeyman to master.', FALSE),
+  ('Dune', 'https://covers.openlibrary.org/b/isbn/9780441172719-L.jpg', 'Paul Atreides journeys to the desert planet Arrakis, source of spice.', FALSE)
+) AS v(title, cover, descr, featured)
+WHERE b.title = v.title;
+
 -- Note: customers (with bcrypt-hashed passwords), sample orders,
 -- order_items and reviews are inserted by the backend seed on
 -- start (backend/seed.js), so every table has records.

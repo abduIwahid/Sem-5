@@ -18,3 +18,43 @@ input, select, textarea { outline: none; }
 input:focus, select:focus, textarea:focus { border-color: #b07d2b !important; box-shadow: 0 0 0 3px rgba(176,125,43,.18); }
 .book-shadow { box-shadow: 0 1px 2px rgba(34,48,31,.18), 0 10px 24px -12px rgba(34,48,31,.45); }
 .rule-double { border-top: 3px double #b07d2b; }
+
+/* --- Motion & depth (solid colours only, no gradients) --- */
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes notice-in { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+.page-enter { animation: page-in .45s ease both; }
+.cart-badge { animation: pop .35s ease both; }
+.notice-bar { animation: notice-in .3s ease both; }
+
+/* Scroll reveal: elements start soft, settle in when seen */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,.8,.3,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Book covers: lift + tilt with deepening shadow, like picking a book up */
+.book-cover-wrap { perspective: 700px; display: inline-block; }
+.book-cover-img, .book-cover-fallback {
+  transition: transform .35s cubic-bezier(.22,.8,.3,1), box-shadow .35s ease;
+  transform-origin: left center;
+  will-change: transform;
+}
+.group:hover .book-cover-img, .group:hover .book-cover-fallback,
+a:hover > .book-cover-img, .book-cover-wrap:hover .book-cover-img,
+.book-cover-wrap:hover .book-cover-fallback {
+  transform: translateY(-8px) rotateY(-10deg) rotateZ(-1deg);
+  box-shadow: 2px 4px 6px rgba(34,48,31,.18), 18px 28px 36px -14px rgba(34,48,31,.55);
+}
+.book-card { transition: transform .3s ease; }
+.book-card:hover { transform: translateX(4px); }
+
+/* Buttons, links, fields: smooth micro-interactions everywhere */
+button, a { transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .15s ease, box-shadow .2s ease; }
+button:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(34,48,31,.6); }
+button:not(:disabled):active { transform: translateY(0) scale(.97); box-shadow: none; }
+input, select, textarea { transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+  .group:hover .book-cover-img, a:hover > .book-cover-img { transform: none; }
+}

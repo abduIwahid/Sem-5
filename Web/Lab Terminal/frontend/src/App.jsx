@@ -1,7 +1,7 @@
 // Q6: React Router routes /, /books, /books/:id, /orders
 // plus cart, profile, login, register and admin pages.
 import { useEffect, useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -18,6 +18,20 @@ import { apiFetch } from './api';
 
 export default function App() {
   const [user, setUser] = useState(null);
+  const location = useLocation();
+
+  // Scroll reveal: fade/slide sections and book rows in as they appear.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); observer.unobserve(e.target); } }),
+      { threshold: 0.08 }
+    );
+    const watch = () => document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => observer.observe(el));
+    watch();
+    const mutations = new MutationObserver(watch);
+    mutations.observe(document.body, { childList: true, subtree: true });
+    return () => { observer.disconnect(); mutations.disconnect(); };
+  }, [location.pathname]);
 
   useEffect(() => {
     apiFetch('/api/auth/me')
@@ -29,7 +43,7 @@ export default function App() {
     <CartProvider>
       <div className="flex min-h-screen flex-col">
         <Navbar user={user} setUser={setUser} />
-        <div className="flex-1 pb-4">
+        <div key={location.pathname} className="page-enter flex-1 pb-4">
           <Routes>
             <Route path="/" element={<Home user={user} />} />
             <Route path="/books" element={<Books />} />

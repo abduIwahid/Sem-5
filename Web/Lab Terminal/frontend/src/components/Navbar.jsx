@@ -33,7 +33,7 @@ export default function Navbar({ user, setUser }) {
           <Link to="/cart" className="relative bg-pine px-3 py-2 text-sm font-semibold hover:bg-moss">
             Cart
             {count > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-clay px-1 text-[11px] font-bold">
+              <span key={count} className="cart-badge absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-clay px-1 text-[11px] font-bold">
                 {count}
               </span>
             )}
@@ -58,7 +58,7 @@ export default function Navbar({ user, setUser }) {
         </div>
       </div>
       {notice && (
-        <div className="bg-brass px-5 py-2 text-center text-sm font-semibold text-ink">{notice}</div>
+        <div className="notice-bar bg-brass px-5 py-2 text-center text-sm font-semibold text-ink">{notice}</div>
       )}
     </header>
   );

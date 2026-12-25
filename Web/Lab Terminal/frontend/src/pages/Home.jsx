@@ -29,7 +29,7 @@ export default function Home({ user }) {
   return (
     <main>
       {/* Landing / masthead */}
-      <section className="mx-auto max-w-6xl px-5 pt-10">
+      <section className="reveal mx-auto max-w-6xl px-5 pt-10">
         <p className="text-center text-[11px] font-bold uppercase tracking-[.35em] text-brass">
           Attock &middot; Open all week &middot; Cash on delivery
         </p>
@@ -54,9 +54,9 @@ export default function Home({ user }) {
 
       {/* Book of the week */}
       {hero && (
-        <section className="mx-auto mt-14 grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[auto_1fr]">
+        <section className="reveal mx-auto mt-14 grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[auto_1fr]">
           <Link to={`/books/${hero.id}`}>
-            <BookCover book={hero} className="h-80 w-56 -rotate-2 transition hover:rotate-0" />
+            <span className="book-cover-wrap"><BookCover book={hero} className="h-80 w-56 -rotate-2" /></span>
           </Link>
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[.3em] text-clay">Book of the week</p>
@@ -73,7 +73,7 @@ export default function Home({ user }) {
 
       {/* Featured shelf */}
       {featured.length > 0 && (
-        <section className="mx-auto mt-16 max-w-6xl px-5">
+        <section className="reveal mx-auto mt-16 max-w-6xl px-5">
           <div className="flex items-end justify-between border-b-2 border-ink pb-2">
             <h2 className="text-3xl font-bold">Featured on the front table</h2>
             <Link to="/books" className="text-sm font-bold text-pine hover:text-clay">See everything →</Link>
@@ -85,7 +85,7 @@ export default function Home({ user }) {
       )}
 
       {/* Categories */}
-      <section className="mt-16 bg-parchment py-12">
+      <section className="reveal mt-16 bg-parchment py-12">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="text-3xl font-bold">Walk the aisles</h2>
           <div className="mt-6 grid gap-px bg-[#d8c9a8] sm:grid-cols-2 lg:grid-cols-5">
@@ -104,7 +104,7 @@ export default function Home({ user }) {
       </section>
 
       {/* New arrivals + staff picks, different rhythm */}
-      <section className="mx-auto mt-16 grid max-w-6xl gap-12 px-5 lg:grid-cols-2">
+      <section className="reveal mx-auto mt-16 grid max-w-6xl gap-12 px-5 lg:grid-cols-2">
         <div>
           <h2 className="border-b-2 border-ink pb-2 text-3xl font-bold">Just arrived</h2>
           {newArrivals.map((book) => <BookCard key={book.id} book={book} />)}
@@ -115,7 +115,7 @@ export default function Home({ user }) {
         </div>
       </section>
 
-      <section className="mx-auto mt-16 max-w-3xl px-5 text-center">
+      <section className="reveal mx-auto mt-16 max-w-3xl px-5 text-center">
         <p className="serif text-2xl italic leading-relaxed">
           “A reader lives a thousand lives before he dies. The man who never reads lives only one.”
         </p>
