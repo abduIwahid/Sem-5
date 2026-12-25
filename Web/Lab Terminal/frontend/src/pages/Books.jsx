@@ -38,20 +38,34 @@ export default function Books() {
   return (
     <main className="page">
       <h1>All Books</h1>
+      <p className="page-sub">Search by title or filter by category, then open a book to place your order.</p>
       <SearchBar
         search={search}
         setSearch={(v) => { setSearch(v); setPage(1); }}
         category={category}
         setCategory={(v) => { setCategory(v); setPage(1); }}
       />
-      {loading && <p>Loading books...</p>}
+      {loading && (
+        <div className="state-box"><div className="spinner" /><strong>Loading books...</strong>Fetching the latest catalogue.</div>
+      )}
       {error && <p className="error">{error}</p>}
       {!loading && !error && <BookList books={books} />}
-      <div className="pagination">
-        <button disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
-        <span>Page {page} of {totalPages}</span>
-        <button disabled={page >= totalPages} onClick={() => setPage(page + 1)}>Next</button>
-      </div>
+      {totalPages > 1 && (
+        <div className="pagination">
+          <button className="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
+            <button
+              key={num}
+              className={`page-num${num === page ? ' current' : ''}`}
+              onClick={() => setPage(num)}
+              aria-current={num === page ? 'page' : undefined}
+            >
+              {num}
+            </button>
+          ))}
+          <button className="secondary" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>Next</button>
+        </div>
+      )}
     </main>
   );
 }

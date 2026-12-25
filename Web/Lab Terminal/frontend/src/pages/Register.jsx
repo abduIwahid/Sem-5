@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api';
 
 export default function Register({ setUser }) {
@@ -25,15 +25,19 @@ export default function Register({ setUser }) {
   }
 
   return (
-    <main className="page">
-      <h1>Register</h1>
-      <form className="form" onSubmit={handleSubmit}>
-        <label>Name<input value={name} onChange={(e) => setName(e.target.value)} required /></label>
-        <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-        <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
-        <button type="submit">Register</button>
-        {error && <p className="error">{error}</p>}
-      </form>
+    <main className="page auth-wrap">
+      <div className="form-panel">
+        <h1>Create Account</h1>
+        <p className="page-sub">Register once, then order any book in a few clicks.</p>
+        <form className="form" onSubmit={handleSubmit}>
+          <label>Name<input placeholder="Your full name" value={name} onChange={(e) => setName(e.target.value)} required /></label>
+          <label>Email<input type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
+          <label>Password<input type="password" placeholder="Choose a password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
+          {error && <p className="error">{error}</p>}
+          <button type="submit">Register</button>
+          <p className="form-alt">Already have an account? <Link to="/login">Log in</Link></p>
+        </form>
+      </div>
     </main>
   );
 }

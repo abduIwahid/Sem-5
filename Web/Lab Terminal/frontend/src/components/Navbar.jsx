@@ -1,5 +1,5 @@
 // Q5: Navbar displays navigation links.
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api';
 
 export default function Navbar({ user, setUser }) {
@@ -13,12 +13,15 @@ export default function Navbar({ user, setUser }) {
 
   return (
     <nav className="navbar">
-      <Link to="/" className="brand">Online Bookstore</Link>
+      <Link to="/" className="brand">
+        <span className="brand-mark" aria-hidden="true">&#128218;</span>
+        <span>Online Bookstore<small>Read &middot; Order &middot; Repeat</small></span>
+      </Link>
       <div className="nav-links">
-        <Link to="/">Home</Link>
-        <Link to="/books">Books</Link>
-        {user && <Link to="/orders">My Orders</Link>}
-        {user && user.role === 'admin' && <Link to="/admin">Admin</Link>}
+        <NavLink to="/" end>Home</NavLink>
+        <NavLink to="/books">Books</NavLink>
+        {user && <NavLink to="/orders">My Orders</NavLink>}
+        {user && user.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
         {user ? (
           <>
             <span className="nav-user">{user.name} ({user.role})</span>
@@ -26,8 +29,8 @@ export default function Navbar({ user, setUser }) {
           </>
         ) : (
           <>
-            <Link to="/login">Login</Link>
-            <Link to="/register">Register</Link>
+            <NavLink to="/login">Login</NavLink>
+            <NavLink to="/register">Register</NavLink>
           </>
         )}
       </div>
