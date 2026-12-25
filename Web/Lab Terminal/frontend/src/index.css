@@ -58,3 +58,11 @@ input, select, textarea { transition: border-color .2s ease, box-shadow .2s ease
   .reveal { opacity: 1; transform: none; }
   .group:hover .book-cover-img, a:hover > .book-cover-img { transform: none; }
 }
+
+/* --- Admin Ledger dashboard (Preview 1: cream, pine, brass) --- */
+.ledger-bar { height: 0; transition: height 1s cubic-bezier(.22,.8,.3,1); }
+.ledger-bar:hover { filter: brightness(1.25); }
+.ledger-fill { width: 0; transition: width 1.2s cubic-bezier(.22,.8,.3,1); }
+.ledger-donut { transform: rotate(-90deg); transform-origin: center; animation: ledger-donut-in 1.2s ease both; }
+@keyframes ledger-donut-in { from { transform: rotate(-170deg); opacity: 0; } to { transform: rotate(-90deg); opacity: 1; } }
+.ledger-donut circle { transition: stroke-dasharray 1.2s ease, stroke-dashoffset 1.2s ease; }

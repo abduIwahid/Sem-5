@@ -51,7 +51,7 @@ Open `http://localhost:5173`.
 | Customer | sara@example.com | customer123 |
 | Customer | ahmed@example.com | customer123 |
 
-Customers browse, search, use the cart, check out, track orders, write reviews and edit their profile. Only admin can add, update and delete books and move order status (Admin Desk).
+Customers browse, search, use the cart, check out, track orders, write reviews and edit their profile. Only admin can add, update and delete books and move order status (Admin Desk). The Admin page opens with the Ledger dashboard: animated KPI counters, revenue bars for the last 12 days, orders-by-status donut, category sales, top selling books, recent orders, low-stock alerts and recent reviews — all aggregated from real database rows by `GET /api/admin/stats` (admin only). Sample orders are seeded across the last 12 days with mixed statuses so the graphs show movement.
 
 ## Thunder Client requests
 
@@ -86,6 +86,7 @@ Base URL: `http://localhost:5000`. For login-protected requests, first send the 
 | 25 | GET | `/api/auth/profile` (logged in) | — | 200 profile + order/review counts |
 | 26 | PUT | `/api/auth/profile` (logged in) | `{"name":"Ali Khan"}` | 200 name updated |
 | 27 | GET | `/api/books?featured=true&sort=price-low` | — | 200 featured books sorted |
+| 28 | GET | `/api/admin/stats` (admin login first) | — | 200 dashboard KPIs + chart data / 403 if not admin |
 
 Login rate limit test: send login with a wrong password 6 times — the 6th reply is `429 Too many login attempts. Please retry after 10 minutes.`
 

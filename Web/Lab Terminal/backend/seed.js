@@ -51,23 +51,40 @@ async function seed() {
     }
     savedBooks[b.title] = row;
   }
-  if ((await Order.count()) === 0) {
-    const sampleOrders = [
-      { email: 'ali@example.com', status: 'Delivered', items: [['Game of Thrones', 1], ['The Hobbit', 2]] },
-      { email: 'sara@example.com', status: 'Shipped', items: [["Harry Potter and the Philosopher's Stone", 1]] },
-      { email: 'ahmed@example.com', status: 'Confirmed', items: [['Clean Code', 1], ['Atomic Habits', 1]] },
-    ];
-    for (const sample of sampleOrders) {
-      const totalAmount = sample.items.reduce((sum, [title, qty]) => sum + savedBooks[title].price * qty, 0);
-      const order = await Order.create({
-        customerId: savedCustomers[sample.email].id,
-        orderDate: new Date(),
-        totalAmount,
-        status: sample.status,
-      });
-      for (const [title, qty] of sample.items) {
-        await OrderItem.create({ orderId: order.id, bookId: savedBooks[title].id, quantity: qty, price: savedBooks[title].price });
-      }
+  // Sample orders spread over the last 12 days with mixed statuses,
+  // so the admin Ledger dashboard graphs show real movement.
+  // Idempotent: each sample is matched by customer + date + total.
+  const daysAgo = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; };
+  const sampleOrders = [
+    { email: 'ali@example.com', status: 'Delivered', days: 11, items: [['JavaScript: The Good Parts', 2]] },
+    { email: 'sara@example.com', status: 'Delivered', days: 10, items: [['The Hobbit', 1], ['Atomic Habits', 1]] },
+    { email: 'ahmed@example.com', status: 'Delivered', days: 9, items: [['Clean Code', 1]] },
+    { email: 'ali@example.com', status: 'Delivered', days: 8, items: [['Game of Thrones', 1]] },
+    { email: 'sara@example.com', status: 'Delivered', days: 7, items: [["Harry Potter and the Philosopher's Stone", 2]] },
+    { email: 'ahmed@example.com', status: 'Shipped', days: 6, items: [['Database System Concepts', 1], ['The Pragmatic Programmer', 1]] },
+    { email: 'ali@example.com', status: 'Delivered', days: 5, items: [['The Lord of the Rings', 1]] },
+    { email: 'sara@example.com', status: 'Shipped', days: 4, items: [['Dune', 1], ['Atomic Habits', 1]] },
+    { email: 'ahmed@example.com', status: 'Confirmed', days: 3, items: [['Introduction to Algorithms', 1]] },
+    { email: 'ali@example.com', status: 'Shipped', days: 2, items: [['Game of Thrones', 1], ['The Hobbit', 1]] },
+    { email: 'sara@example.com', status: 'Confirmed', days: 1, items: [["Harry Potter and the Philosopher's Stone", 1], ['Clean Code', 1]] },
+    { email: 'ahmed@example.com', status: 'Pending', days: 0, items: [['Atomic Habits', 2]] },
+  ];
+  for (const sample of sampleOrders) {
+    const totalAmount = sample.items.reduce((sum, [title, qty]) => sum + savedBooks[title].price * qty, 0);
+    const orderDate = daysAgo(sample.days);
+    const existing = await Order.findOne({
+      where: { customerId: savedCustomers[sample.email].id, totalAmount, status: sample.status },
+    });
+    const sameDay = existing && new Date(existing.orderDate).toDateString() === orderDate.toDateString();
+    if (sameDay) continue;
+    const order = await Order.create({
+      customerId: savedCustomers[sample.email].id,
+      orderDate,
+      totalAmount,
+      status: sample.status,
+    });
+    for (const [title, qty] of sample.items) {
+      await OrderItem.create({ orderId: order.id, bookId: savedBooks[title].id, quantity: qty, price: savedBooks[title].price });
     }
   }
   if ((await Review.count()) === 0) {

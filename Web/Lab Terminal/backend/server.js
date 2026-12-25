@@ -13,6 +13,7 @@ const bookRoutes = require('./routes/bookRoutes');
 const authRoutes = require('./routes/authRoutes');
 const orderRoutes = require('./routes/orderRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 const { createOrder, ordersByCustomer } = require('./controllers/orderController');
 const seed = require('./seed');
 const ensureSchema = require('./config/ensureSchema');
@@ -92,6 +93,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/books', bookRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/books/:id/reviews', reviewRoutes);
+app.use('/api/admin', adminRoutes);
 app.get('/api/customers/:id/orders', isAuthenticated, isAdmin, ordersByCustomer);
 
 // 404 for unknown routes
