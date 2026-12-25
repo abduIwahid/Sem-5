@@ -11,7 +11,7 @@ React + Node.js + Express.js + PostgreSQL + Sequelize ORM (50 marks, Q1–Q7).
 ### 1. Database in pgAdmin 4
 1. Open pgAdmin 4 and connect to your PostgreSQL server.
 2. Right-click **Databases → Create → Database**, name it `lab_terminal`, Save.
-3. Optional manual check: select `lab_terminal`, open **Query Tool**, paste `database.sql` from this folder and run it. Tables `customers`, `books`, `orders`, `order_items` are created and 6 books inserted.
+3. Optional manual check: select `lab_terminal`, open **Query Tool**, paste `database.sql` from this folder and run it. Tables `customers`, `books`, `orders`, `order_items`, `reviews` are created and 11 books with cover images inserted.
 4. The backend also creates tables automatically with Sequelize `sync()` and seeds data on start, so step 3 is only for showing/checking in viva.
 
 Default connection used by backend:
@@ -32,7 +32,7 @@ cd "Web/Lab Terminal/backend"
 npm install
 npm start
 ```
-Expected: `Bookstore backend running on http://localhost:5000` and seed message (1 admin + 3 customers, 6 books). To seed manually: `npm run seed`.
+Expected: `Bookstore backend running on http://localhost:5000` and seed message (1 admin + 3 customers, 11 books, sample orders, items and reviews — every table has records). To seed manually: `npm run seed`.
 
 ### 3. Frontend (terminal 2)
 ```bash
@@ -51,7 +51,7 @@ Open `http://localhost:5173`.
 | Customer | sara@example.com | customer123 |
 | Customer | ahmed@example.com | customer123 |
 
-Customers browse, search and order. Only admin can add, update and delete books (Admin page) and view all customer orders.
+Customers browse, search, use the cart, check out, track orders, write reviews and edit their profile. Only admin can add, update and delete books and move order status (Admin Desk).
 
 ## Thunder Client requests
 
@@ -77,6 +77,15 @@ Base URL: `http://localhost:5000`. For login-protected requests, first send the 
 | 16 | GET | `/api/orders` (customer) | — | 200 my orders with book details |
 | 17 | GET | `/api/orders/all` (admin) | — | 200 all customer orders |
 | 18 | GET | `/api/customers/2/orders` (admin) | — | 200 customer with orders (associations) |
+| 19 | POST | `/api/orders/checkout` (customer) | `{"items":[{"bookId":1,"quantity":1},{"bookId":5,"quantity":2}]}` | 201 cart order with multiple items, stock reduced |
+| 20 | GET | `/api/orders/1` (owner/admin) | — | 200 track one order / 403 other customer |
+| 21 | PUT | `/api/orders/1/status` (admin) | `{"status":"Shipped"}` | 200 tracking status moved |
+| 22 | GET | `/api/books/1/reviews` | — | 200 reviews + averageRating |
+| 23 | POST | `/api/books/1/reviews` (customer) | `{"rating":5,"comment":"Great book"}` | 201 review saved |
+| 24 | DELETE | `/api/books/1/reviews/1` (owner/admin) | — | 200 review deleted |
+| 25 | GET | `/api/auth/profile` (logged in) | — | 200 profile + order/review counts |
+| 26 | PUT | `/api/auth/profile` (logged in) | `{"name":"Ali Khan"}` | 200 name updated |
+| 27 | GET | `/api/books?featured=true&sort=price-low` | — | 200 featured books sorted |
 
 Login rate limit test: send login with a wrong password 6 times — the 6th reply is `429 Too many login attempts. Please retry after 10 minutes.`
 
@@ -84,11 +93,15 @@ Login rate limit test: send login with a wrong password 6 times — the 6th repl
 
 - **Q1 Express routes:** `backend/server.js` — `GET /`, `GET /books`, `GET /books/:id`, `GET /search?category=`, `POST /orders`, logging middleware `backend/middleware/logger.js` logs method + URL.
 - **Q2 Auth/session:** login form `frontend/src/pages/Login.jsx`; verify from PostgreSQL + `express-session` in `backend/controllers/authController.js`; `isAuthenticated` and `isAdmin` in `backend/middleware/auth.js`; logout destroys session.
-- **Q3 PostgreSQL/Sequelize:** models in `backend/models/` (Customer, Book, Order, OrderItem), relationships in `backend/models/index.js`, validation for email/price/stock, seed in `backend/seed.js` (3 customers + admin, 6 books), customer orders via associations in `orderController.myOrders`.
+- **Q3 PostgreSQL/Sequelize:** models in `backend/models/` (Customer, Book, Order, OrderItem, Review), relationships in `backend/models/index.js`, validation for email/price/stock/rating, seed in `backend/seed.js` (3 customers + admin, 11 books with covers, sample orders/items/reviews), customer orders via associations in `orderController.myOrders`.
 - **Q4 REST CRUD:** Router `backend/routes/bookRoutes.js`, separate controller `backend/controllers/bookController.js`, title search, category filter, pagination `page`/`limit`, consistent `{success, message, data}` JSON, status 200/201/400/404.
 - **Q5 React components:** `Navbar`, `BookCard`, `BookList` (map), `SearchBar`, `OrderForm`, `Footer` in `frontend/src/components/`; props + `useState`.
 - **Q6 Hooks/routing:** `useEffect` fetch + loading/error `useState` in Books page; routes `/`, `/books`, `/books/:id`, `/orders`; `useParams` in BookDetails; `useNavigate` after order in OrderForm; POST order with success/error message.
 - **Q7 Security:** bcryptjs hash + `bcrypt.compare()`; Helmet; CORS only `http://localhost:5173`; login rate limit max 5 attempts / 10 minutes; Sequelize parameterized queries; input validation; XSS explanation below.
+
+## Full workflow (website)
+
+Landing page (book of the week, featured front table, category aisles, new arrivals, staff picks) → Browse Books (search, category filter, sort, pagination) → Book details (real cover image, description, average rating, reviews) → Add to Cart (cart persists in localStorage, quantity/remove) or Buy Now → Checkout (multi-item order saved in `orders` + `order_items`, stock decreases, free delivery Rs. 3,000+) → My Orders tracking timeline (Pending → Confirmed → Shipped → Delivered; admin moves status from Admin Desk and the timeline updates) → Write a review (1–5 stars + comment, saved in `reviews`) → Profile (own info, order/review counts, edit name, recent orders). Frontend uses Tailwind CSS with solid colours and a warm paper/pine/brass bookstore theme, responsive grid/flex at phone and laptop widths.
 
 ## Security notes (viva)
 
@@ -108,6 +121,9 @@ Login rate limit test: send login with a wrong password 6 times — the 6th repl
 4. Status codes: 200 OK, 201 created, 400 bad input, 401 not logged in, 403 not admin, 404 not found, 429 too many login attempts.
 5. React: props pass data down, `useState` holds changing values, `useEffect` fetches after render, stable `key={book.id}` in map, controlled forms, `useParams` reads URL id, `useNavigate` redirects after order.
 6. Pagination: `limit` + `offset = (page - 1) * limit`, response carries `totalPages`.
+7. Cart is frontend state saved in localStorage; checkout sends all items in one request and the backend creates one order with many order_items inside a transaction, so stock never goes negative.
+8. Tracking: order `status` is one column; admin updates it (Pending → Confirmed → Shipped → Delivered) and the customer timeline reads the same value.
+9. Reviews: Review belongs to Customer and Book; average rating is calculated from the reviews table.
 
 ## Troubleshooting
 

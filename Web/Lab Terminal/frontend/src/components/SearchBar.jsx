@@ -1,29 +1,30 @@
 // Q5: SearchBar allows customers to search for books.
-// Search value is managed with useState in the parent (Books page)
-// and passed through props.
-export default function SearchBar({ search, setSearch, category, setCategory }) {
+export default function SearchBar({ search, setSearch, category, setCategory, sort, setSort }) {
+  const field = 'border border-[#cbb99f] bg-[#fffdf6] px-3 py-2.5 text-sm';
   return (
-    <div className="search-bar">
-      <div className="search-field">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" />
-        </svg>
-        <input
-          type="text"
-          placeholder="Search by title..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          aria-label="Search by title"
-        />
-      </div>
-      <select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Filter by category">
+    <div className="flex flex-col gap-3 border-y-2 border-ink/70 py-4 sm:flex-row">
+      <input type="text" placeholder="Search the shelves by title..."
+        value={search} onChange={(e) => setSearch(e.target.value)}
+        aria-label="Search by title" className={`${field} flex-1`} />
+      <select value={category} onChange={(e) => setCategory(e.target.value)}
+        aria-label="Filter by category" className={field}>
         <option value="">All Categories</option>
+        <option value="Fantasy">Fantasy</option>
         <option value="Programming">Programming</option>
         <option value="Database">Database</option>
         <option value="Computer Science">Computer Science</option>
-        <option value="Fantasy">Fantasy</option>
         <option value="Self Help">Self Help</option>
       </select>
+      {setSort && (
+        <select value={sort} onChange={(e) => setSort(e.target.value)}
+          aria-label="Sort books" className={field}>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+          <option value="title">Title A–Z</option>
+        </select>
+      )}
     </div>
   );
 }

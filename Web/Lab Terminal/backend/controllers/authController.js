@@ -2,7 +2,7 @@
 // bcryptjs. Passwords are hashed before storing and verified
 // with bcrypt.compare() at login.
 const bcrypt = require('bcryptjs');
-const { Customer } = require('../models');
+const { Customer, Order, Review } = require('../models');
 
 function publicUser(customer) {
   return { id: customer.id, name: customer.name, email: customer.email, role: customer.role };
@@ -76,4 +76,39 @@ function me(req, res) {
   return res.status(401).json({ success: false, message: 'Not logged in' });
 }
 
-module.exports = { register, login, logout, me };
+// GET /api/auth/profile — own info + order/review counts
+async function profile(req, res) {
+  try {
+    const customer = await Customer.findByPk(req.session.user.id, {
+      attributes: ['id', 'name', 'email', 'role'],
+    });
+    if (!customer) return res.status(404).json({ success: false, message: 'User not found' });
+    const [orderCount, reviewCount] = await Promise.all([
+      Order.count({ where: { customerId: customer.id } }),
+      Review.count({ where: { customerId: customer.id } }),
+    ]);
+    res.status(200).json({
+      success: true, message: 'Profile retrieved successfully',
+      data: { ...customer.toJSON(), orderCount, reviewCount },
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+}
+
+// PUT /api/auth/profile — edit own name
+async function updateProfile(req, res) {
+  try {
+    const name = String(req.body.name || '').trim();
+    if (!name) return res.status(400).json({ success: false, message: 'Name is required' });
+    const customer = await Customer.findByPk(req.session.user.id);
+    if (!customer) return res.status(404).json({ success: false, message: 'User not found' });
+    await customer.update({ name });
+    req.session.user = publicUser(customer);
+    res.status(200).json({ success: true, message: 'Profile updated successfully', data: publicUser(customer) });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+}
+
+module.exports = { register, login, logout, me, profile, updateProfile };

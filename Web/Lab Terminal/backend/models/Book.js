@@ -12,6 +12,9 @@ const Book = sequelize.define('Book', {
     allowNull: false,
     validate: { min: { args: [0], msg: 'Price cannot be negative' } },
   },
+  coverImage: { type: DataTypes.STRING, allowNull: true },
+  description: { type: DataTypes.TEXT, allowNull: true },
+  featured: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
   stock: {
     type: DataTypes.INTEGER,
     allowNull: false,

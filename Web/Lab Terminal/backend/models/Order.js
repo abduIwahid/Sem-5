@@ -11,7 +11,7 @@ const Order = sequelize.define('Order', {
     type: DataTypes.STRING,
     allowNull: false,
     defaultValue: 'Pending',
-    validate: { isIn: [['Pending', 'Confirmed', 'Completed', 'Cancelled']] },
+    validate: { isIn: [['Pending', 'Confirmed', 'Shipped', 'Delivered', 'Completed', 'Cancelled']] },
   },
 }, { tableName: 'orders', timestamps: false });
 

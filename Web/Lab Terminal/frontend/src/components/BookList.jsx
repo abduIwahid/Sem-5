@@ -4,17 +4,15 @@ import BookCard from './BookCard';
 export default function BookList({ books }) {
   if (books.length === 0) {
     return (
-      <div className="state-box">
-        <strong>No books found</strong>
-        Try a different title or category.
+      <div className="py-14 text-center">
+        <p className="serif text-2xl">That shelf is empty.</p>
+        <p className="mt-2 text-sm text-[#6b6252]">Try a different title or category.</p>
       </div>
     );
   }
   return (
-    <div className="book-grid">
-      {books.map((book) => (
-        <BookCard key={book.id} book={book} />
-      ))}
+    <div className="grid gap-x-10 md:grid-cols-2">
+      {books.map((book) => <BookCard key={book.id} book={book} />)}
     </div>
   );
 }

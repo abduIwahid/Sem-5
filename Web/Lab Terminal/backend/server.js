@@ -12,8 +12,10 @@ const { isAuthenticated, isAdmin } = require('./middleware/auth');
 const bookRoutes = require('./routes/bookRoutes');
 const authRoutes = require('./routes/authRoutes');
 const orderRoutes = require('./routes/orderRoutes');
+const reviewRoutes = require('./routes/reviewRoutes');
 const { createOrder, ordersByCustomer } = require('./controllers/orderController');
 const seed = require('./seed');
+const ensureSchema = require('./config/ensureSchema');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -89,6 +91,7 @@ app.post('/orders', async (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/books', bookRoutes);
 app.use('/api/orders', orderRoutes);
+app.use('/api/books/:id/reviews', reviewRoutes);
 app.get('/api/customers/:id/orders', isAuthenticated, isAdmin, ordersByCustomer);
 
 // 404 for unknown routes
@@ -98,7 +101,7 @@ app.use((req, res) => {
 
 async function start() {
   await sequelize.authenticate();
-  await sequelize.sync();
+  await ensureSchema();
   await seed(); // inserts admin, 3 customers and 6 books if missing
   app.listen(PORT, () => {
     console.log(`Bookstore backend running on http://localhost:${PORT}`);

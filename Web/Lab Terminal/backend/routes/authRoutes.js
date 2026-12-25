@@ -24,5 +24,8 @@ router.post('/register', authController.register);
 router.post('/login', loginLimiter, authController.login);
 router.post('/logout', authController.logout);
 router.get('/me', authController.me);
+const { isAuthenticated } = require('../middleware/auth');
+router.get('/profile', isAuthenticated, authController.profile);
+router.put('/profile', isAuthenticated, authController.updateProfile);
 
 module.exports = router;

@@ -25,12 +25,21 @@ async function getBooks(req, res) {
     const where = {};
     if (req.query.search) where.title = { [likeOp]: `%${req.query.search}%` };
     if (req.query.category) where.category = req.query.category;
+    if (req.query.featured === 'true') where.featured = true;
+    const sortMap = {
+      newest: [['id', 'DESC']],
+      oldest: [['id', 'ASC']],
+      'price-low': [['price', 'ASC']],
+      'price-high': [['price', 'DESC']],
+      title: [['title', 'ASC']],
+    };
+    const order = sortMap[req.query.sort] || [['id', 'ASC']];
 
     const { count, rows } = await Book.findAndCountAll({
       where,
       limit,
       offset: (page - 1) * limit,
-      order: [['id', 'ASC']],
+      order,
     });
     res.status(200).json({
       success: true,
@@ -59,13 +68,16 @@ async function createBook(req, res) {
   try {
     const error = validateBook(req.body);
     if (error) return res.status(400).json({ success: false, message: error });
-    const { title, author, category, price, stock } = req.body;
+    const { title, author, category, price, stock, coverImage, description, featured } = req.body;
     const book = await Book.create({
       title: String(title).trim(),
       author: String(author).trim(),
       category: String(category).trim(),
       price: Number(price),
       stock: Number(stock) || 0,
+      coverImage: coverImage ? String(coverImage).trim() : null,
+      description: description ? String(description).trim() : null,
+      featured: Boolean(featured),
     });
     res.status(201).json({ success: true, message: 'Book added successfully', data: book });
   } catch (err) {
@@ -87,6 +99,9 @@ async function updateBook(req, res) {
       category: String(merged.category).trim(),
       price: Number(merged.price),
       stock: Number(merged.stock) || 0,
+      coverImage: merged.coverImage ? String(merged.coverImage).trim() : null,
+      description: merged.description ? String(merged.description).trim() : null,
+      featured: Boolean(merged.featured),
     });
     res.status(200).json({ success: true, message: 'Book updated successfully', data: book });
   } catch (err) {

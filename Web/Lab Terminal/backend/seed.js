@@ -1,7 +1,9 @@
 // Q3(4): Insert at least 3 customers and 5 books.
-// Run with: npm run seed   (server also seeds automatically if empty)
+// Also seeds sample orders, order items and reviews so every
+// table has records for the viva. Idempotent: safe to re-run.
 const bcrypt = require('bcryptjs');
-const { sequelize, Customer, Book } = require('./models');
+const { sequelize, Customer, Book, Order, OrderItem, Review } = require('./models');
+const ensureSchema = require('./config/ensureSchema');
 
 const customers = [
   { name: 'Admin', email: 'admin@bookstore.com', password: 'admin123', role: 'admin' },
@@ -10,35 +12,79 @@ const customers = [
   { name: 'Ahmed Raza', email: 'ahmed@example.com', password: 'customer123', role: 'customer' },
 ];
 
+// Cover images: Open Library cover service (stable ISBN URLs).
+const cover = (isbn) => `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`;
+
 const books = [
-  { title: 'JavaScript: The Good Parts', author: 'Douglas Crockford', category: 'Programming', price: 1200, stock: 15 },
-  { title: 'Clean Code', author: 'Robert C. Martin', category: 'Programming', price: 2500, stock: 10 },
-  { title: 'Database System Concepts', author: 'Abraham Silberschatz', category: 'Database', price: 3000, stock: 8 },
-  { title: 'Introduction to Algorithms', author: 'Thomas H. Cormen', category: 'Computer Science', price: 4500, stock: 6 },
-  { title: 'The Pragmatic Programmer', author: 'David Thomas', category: 'Programming', price: 2800, stock: 12 },
-  { title: 'Atomic Habits', author: 'James Clear', category: 'Self Help', price: 1500, stock: 20 },
+  { title: 'Game of Thrones', author: 'George R. R. Martin', category: 'Fantasy', price: 3500, stock: 12, featured: true, coverImage: cover('9780553593716'), description: 'Kings, queens, knights and dragons fight for the Iron Throne of Westeros.' },
+  { title: "Harry Potter and the Philosopher's Stone", author: 'J. K. Rowling', category: 'Fantasy', price: 2500, stock: 20, featured: true, coverImage: cover('9780747532699'), description: 'A young boy discovers he is a wizard and starts his first year at Hogwarts.' },
+  { title: 'The Lord of the Rings', author: 'J. R. R. Tolkien', category: 'Fantasy', price: 4000, stock: 8, featured: true, coverImage: cover('9780544003415'), description: 'Frodo and the Fellowship journey to destroy the One Ring.' },
+  { title: 'The Hobbit', author: 'J. R. R. Tolkien', category: 'Fantasy', price: 2200, stock: 15, featured: false, coverImage: cover('9780547928227'), description: 'Bilbo Baggins joins dwarves and Gandalf on a quest for treasure.' },
+  { title: 'Atomic Habits', author: 'James Clear', category: 'Self Help', price: 1800, stock: 25, featured: true, coverImage: cover('9780735211292'), description: 'Tiny changes, remarkable results: build good habits and break bad ones.' },
+  { title: 'JavaScript: The Good Parts', author: 'Douglas Crockford', category: 'Programming', price: 1200, stock: 15, featured: false, coverImage: cover('9780596517748'), description: 'The elegant, useful core of JavaScript explained clearly.' },
+  { title: 'Clean Code', author: 'Robert C. Martin', category: 'Programming', price: 2500, stock: 10, featured: true, coverImage: cover('9780132350884'), description: 'A handbook of agile software craftsmanship and readable code.' },
+  { title: 'Database System Concepts', author: 'Abraham Silberschatz', category: 'Database', price: 3000, stock: 8, featured: false, coverImage: cover('9780073523323'), description: 'Relational databases, SQL, transactions and database design.' },
+  { title: 'Introduction to Algorithms', author: 'Thomas H. Cormen', category: 'Computer Science', price: 4500, stock: 6, featured: false, coverImage: cover('9780262033848'), description: 'The classic reference for algorithms and data structures.' },
+  { title: 'The Pragmatic Programmer', author: 'David Thomas', category: 'Programming', price: 2800, stock: 12, featured: false, coverImage: cover('9780135957059'), description: 'Practical advice for programmers, from journeyman to master.' },
+  { title: 'Dune', author: 'Frank Herbert', category: 'Fantasy', price: 3200, stock: 9, featured: false, coverImage: cover('9780441172719'), description: 'Paul Atreides journeys to the desert planet Arrakis, source of spice.' },
 ];
 
 async function seed() {
-  await sequelize.sync();
+  await ensureSchema();
+  const savedCustomers = {};
   for (const c of customers) {
-    // Q7: passwords are hashed with bcryptjs before storing.
     const hashed = await bcrypt.hash(c.password, 10);
-    await Customer.findOrCreate({
+    const [row] = await Customer.findOrCreate({
       where: { email: c.email },
       defaults: { name: c.name, email: c.email, password: hashed, role: c.role },
     });
+    savedCustomers[c.email] = row;
   }
+  const savedBooks = {};
   for (const b of books) {
-    await Book.findOrCreate({ where: { title: b.title }, defaults: b });
+    const [row] = await Book.findOrCreate({ where: { title: b.title }, defaults: b });
+    if (!row.coverImage || !row.description) {
+      await row.update({ coverImage: b.coverImage, description: b.description, featured: b.featured });
+    }
+    savedBooks[b.title] = row;
   }
-  console.log('Seed complete: 1 admin + 3 customers, 6 books');
+  if ((await Order.count()) === 0) {
+    const sampleOrders = [
+      { email: 'ali@example.com', status: 'Delivered', items: [['Game of Thrones', 1], ['The Hobbit', 2]] },
+      { email: 'sara@example.com', status: 'Shipped', items: [["Harry Potter and the Philosopher's Stone", 1]] },
+      { email: 'ahmed@example.com', status: 'Confirmed', items: [['Clean Code', 1], ['Atomic Habits', 1]] },
+    ];
+    for (const sample of sampleOrders) {
+      const totalAmount = sample.items.reduce((sum, [title, qty]) => sum + savedBooks[title].price * qty, 0);
+      const order = await Order.create({
+        customerId: savedCustomers[sample.email].id,
+        orderDate: new Date(),
+        totalAmount,
+        status: sample.status,
+      });
+      for (const [title, qty] of sample.items) {
+        await OrderItem.create({ orderId: order.id, bookId: savedBooks[title].id, quantity: qty, price: savedBooks[title].price });
+      }
+    }
+  }
+  if ((await Review.count()) === 0) {
+    const sampleReviews = [
+      ['ali@example.com', 'Game of Thrones', 5, 'Amazing story, could not put it down. Delivery was quick too.'],
+      ['sara@example.com', "Harry Potter and the Philosopher's Stone", 5, 'Magical from the first page. A must read for everyone.'],
+      ['ahmed@example.com', 'Clean Code', 4, 'Very practical book for writing readable code. Highly recommended.'],
+      ['ali@example.com', 'Atomic Habits', 5, 'Small habits really do change everything. Great examples.'],
+      ['sara@example.com', 'The Lord of the Rings', 5, 'An epic journey. The world building is unmatched.'],
+      ['ahmed@example.com', 'The Hobbit', 4, 'A fun adventure, perfect before reading Lord of the Rings.'],
+    ];
+    for (const [email, title, rating, comment] of sampleReviews) {
+      await Review.create({ customerId: savedCustomers[email].id, bookId: savedBooks[title].id, rating, comment });
+    }
+  }
+  console.log('Seed complete: 1 admin + 3 customers, 11 books, sample orders, items and reviews');
 }
 
 if (require.main === module) {
-  seed()
-    .then(() => sequelize.close())
-    .catch((err) => { console.error(err); process.exit(1); });
+  seed().then(() => sequelize.close()).catch((err) => { console.error(err); process.exit(1); });
 }
 
 module.exports = seed;

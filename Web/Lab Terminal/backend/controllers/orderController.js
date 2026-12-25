@@ -105,4 +105,86 @@ async function ordersByCustomer(req, res) {
   }
 }
 
-module.exports = { createOrder, placeOrder, myOrders, allOrders, ordersByCustomer };
+// POST /api/orders/checkout — cart checkout with multiple items.
+// Body: { items: [{ bookId, quantity }, ...] }
+async function checkout(req, res) {
+  try {
+    const items = Array.isArray(req.body.items) ? req.body.items : [];
+    if (items.length === 0) {
+      return res.status(400).json({ success: false, message: 'Cart is empty' });
+    }
+    const order = await sequelize.transaction(async (t) => {
+      let totalAmount = 0;
+      const lines = [];
+      for (const item of items) {
+        const qty = Number(item.quantity);
+        if (!item.bookId || !Number.isInteger(qty) || qty < 1) {
+          const err = new Error('Each cart item needs a bookId and a valid quantity');
+          err.status = 400; throw err;
+        }
+        const book = await Book.findByPk(item.bookId, { transaction: t });
+        if (!book) { const err = new Error('Book not found'); err.status = 404; throw err; }
+        if (book.stock < qty) {
+          const err = new Error(`Only ${book.stock} copies of "${book.title}" available`);
+          err.status = 400; throw err;
+        }
+        totalAmount += book.price * qty;
+        lines.push({ book, qty });
+      }
+      const created = await Order.create(
+        { customerId: req.session.user.id, orderDate: new Date(), totalAmount, status: 'Pending' },
+        { transaction: t }
+      );
+      for (const { book, qty } of lines) {
+        await OrderItem.create(
+          { orderId: created.id, bookId: book.id, quantity: qty, price: book.price },
+          { transaction: t }
+        );
+        await book.update({ stock: book.stock - qty }, { transaction: t });
+      }
+      return Order.findByPk(created.id, { include: orderInclude, transaction: t });
+    });
+    res.status(201).json({ success: true, message: 'Checkout successful. Order placed!', data: order });
+  } catch (err) {
+    res.status(err.status || 500).json({ success: false, message: err.message });
+  }
+}
+
+// GET /api/orders/:id — track one order (owner or admin)
+async function trackOrder(req, res) {
+  try {
+    const order = await Order.findByPk(req.params.id, {
+      include: [...orderInclude, { model: Customer, as: 'customer', attributes: ['id', 'name', 'email'] }],
+    });
+    if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
+    if (req.session.user.role !== 'admin' && order.customerId !== req.session.user.id) {
+      return res.status(403).json({ success: false, message: 'This order belongs to another customer' });
+    }
+    res.status(200).json({ success: true, message: 'Order retrieved successfully', data: order });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+}
+
+const ORDER_STATUSES = ['Pending', 'Confirmed', 'Shipped', 'Delivered', 'Completed', 'Cancelled'];
+
+// PUT /api/orders/:id/status — admin moves tracking status
+async function updateOrderStatus(req, res) {
+  try {
+    const { status } = req.body;
+    if (!ORDER_STATUSES.includes(status)) {
+      return res.status(400).json({ success: false, message: `Status must be one of: ${ORDER_STATUSES.join(', ')}` });
+    }
+    const order = await Order.findByPk(req.params.id);
+    if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
+    await order.update({ status });
+    const saved = await Order.findByPk(order.id, {
+      include: [...orderInclude, { model: Customer, as: 'customer', attributes: ['id', 'name', 'email'] }],
+    });
+    res.status(200).json({ success: true, message: `Order status updated to ${status}`, data: saved });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+}
+
+module.exports = { createOrder, placeOrder, checkout, myOrders, allOrders, ordersByCustomer, trackOrder, updateOrderStatus };
